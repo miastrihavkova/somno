@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Somno demo</title>
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: demo controls on top, then iPhone and Apple Watch side by side. One neutral base look plus two variants (medical, cute) that add decoration through tokens and opt-in elements. Deliberately light. */
+:root {
+  color-scheme: light;
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #f8f9fb;
+  --ink: #22262c;
+  --muted: #838a95;
+  --line: #e4e7eb;
+  --alert: #e0443a;
+  --alert-soft: #fdeceb;
+  --ok: #2f8a63;
+  --ok-soft: #e4f3eb;
+  --aware: #b7791f;
+  --aware-soft: #fbf1df;
+  --over: #5864a8;
+  --over-soft: #eceefa;
+  --feel: #7c8dc7;
+  --bar-low: #f4dcb6;
+  --bar-ok: #c3e5d2;
+  --btn: #22262c;
+  --btn-ink: #ffffff;
+  --strap: #dcdfe4;
+  --bezel: #1f2226;
+  --w-bg: #000000;
+  --w-ink: #f5efea;
+  --w-muted: #9c918a;
+  --w-card: #1c1a19;
+  --w-alert: #ff5a4f;
+  --w-ok: #6fd3a0;
+  --w-aware: #f5b651;
+  --w-over: #9aa7ff;
+  --sans: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+  --num: "Manrope", "Inter", system-ui, sans-serif;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --card-shadow: 0 1px 2px rgba(20, 24, 30, 0.05), 0 6px 18px rgba(20, 24, 30, 0.05);
+  --card-border: 1px solid #edf0f3;
+  --grid-line: #f6d3cf;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.45;
+  transition: background 0.3s ease;
+}
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--alert);
+  outline-offset: 2px;
+}
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-block: 40px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 28px;
+}
+.intro { display: grid; gap: 6px; max-width: 62ch; }
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.intro h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: clamp(38px, 6vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.brand-mark {
+  width: 0.78em;
+  height: 0.78em;
+  border-radius: 28%;
+  background: var(--alert);
+  display: grid;
+  place-items: center;
+}
+.brand-mark svg { width: 56%; height: 56%; }
+.lede { margin: 6px 0 0; color: var(--muted); font-size: 16px; text-wrap: pretty; }
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px 28px;
+  align-items: end;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.control-label output {
+  font-size: 15px;
+  letter-spacing: 0;
+  color: var(--ink);
+  font-family: var(--num);
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+}
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.seg button[aria-checked="true"] {
+  background: var(--btn);
+  border-color: var(--btn);
+  color: var(--btn-ink);
+}
+input[type="range"] { width: 100%; accent-color: var(--alert); }
+.control-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 48px 72px;
+}
+
+/* iPhone */
+.phone {
+  width: 372px;
+  max-width: 100%;
+  height: 780px;
+  border-radius: 56px;
+  background: var(--bezel);
+  padding: 11px;
+  box-shadow: 0 30px 60px rgba(30, 30, 40, 0.16);
+  flex: 0 0 auto;
+}
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 46px;
+  overflow: hidden;
+  background: var(--bg);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 104px;
+  height: 30px;
+  border-radius: 20px;
+  background: #000000;
+  z-index: 5;
+}
+.statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 28px 6px 34px;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.statusbar svg { display: block; }
+.phone-body {
+  overflow-y: auto;
+  padding: 10px 18px 18px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  grid-auto-rows: max-content;
+  scrollbar-width: none;
+}
+.phone-body::-webkit-scrollbar { display: none; }
+.tabbar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 10px 24px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.tabbar button {
+  background: none;
+  border: 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 0;
+}
+.tabbar button[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.tabbar svg { width: 22px; height: 22px; }
+
+.app-head { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 4px; }
+.app-head h2 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.app-head p { margin: 0; font-size: 12.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--card-shadow);
+  border: var(--card-border);
+}
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.status {
+  --state-ink: var(--ok);
+  --state-soft: var(--ok-soft);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+  background: var(--state-soft);
+}
+.status[data-state="illusion"] { --state-ink: var(--alert); --state-soft: var(--alert-soft); }
+.status[data-state="aware"] { --state-ink: var(--aware); --state-soft: var(--aware-soft); }
+.status[data-state="over"] { --state-ink: var(--over); --state-soft: var(--over-soft); }
+.status { border: 1px solid color-mix(in srgb, var(--state-ink) 22%, transparent); }
+.status-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--state-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.status-icon { display: grid; place-items: center; }
+.status-icon svg { width: 18px; height: 18px; }
+.status-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.status-icon svg { width: 16px; height: 16px; }
+.status .state-name {
+  margin: 2px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.status .state-text { margin: 0; font-size: 14.5px; }
+.status-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.status .action {
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+}
+.pill-hint {
+  font-size: 12.5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--alert);
+  color: var(--alert);
+}
+
+.gauge { position: relative; height: 34px; margin-top: 6px; }
+.gauge-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--over-soft), var(--ok-soft) 45%, var(--alert-soft) 66.7%, var(--alert));
+}
+.gauge-tick {
+  position: absolute;
+  top: 6px;
+  width: 2px;
+  height: 20px;
+  background: var(--alert);
+}
+.gauge-dot {
+  position: absolute;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  transition: left 0.4s ease;
+}
+.gauge-threshold { position: absolute; transform: translateX(-50%); color: var(--alert); }
+.gauge-scale {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+.big-number {
+  font-family: var(--num);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.big-number.is-alert { color: var(--alert); }
+.row-between { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair .card { padding: 14px; }
+.pair .value { font-family: var(--num); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pair .value.is-alert { color: var(--alert); }
+.pair .verdict { font-size: 12.5px; color: var(--muted); }
+.minibar { position: relative; height: 6px; border-radius: 99px; background: var(--line); margin-top: 10px; }
+.minibar span { position: absolute; top: -3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--ink); }
+.minibar i { position: absolute; top: 0; bottom: 0; left: 33.3%; width: 33.3%; background: var(--ok-soft); border-radius: 99px; }
+
+.check-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--btn);
+  color: var(--btn-ink);
+  white-space: nowrap;
+}
+.btn.block { width: 100%; }
+.linkish { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 13px; padding: 6px; }
+
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.metric { display: grid; gap: 2px; }
+.metric .label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.metric .label svg { width: 14px; height: 14px; }
+.metric .num { font-family: var(--num); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.metric .sub { font-size: 11.5px; color: var(--muted); }
+
+.kss { display: grid; gap: 6px; }
+.kss button {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  cursor: pointer;
+  font-size: 13.5px;
+}
+.kss button b { font-family: var(--num); font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
+.kss button:hover { border-color: var(--ink); }
+.steps { display: flex; gap: 6px; }
+.steps span { flex: 1; height: 4px; border-radius: 99px; background: var(--line); }
+.steps span.on { background: var(--alert); }
+
+.test-area {
+  position: relative;
+  height: 330px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  border: var(--card-border);
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+}
+.test-area .hint { color: var(--muted); font-size: 14px; max-width: 24ch; }
+.target {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--alert);
+  box-shadow: 0 0 0 14px var(--alert-soft);
+}
+.flash { position: absolute; bottom: 18px; left: 0; right: 0; font-size: 13px; color: var(--alert); }
+.progress { height: 4px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.progress span { display: block; height: 100%; width: 0; background: var(--ink); }
+
+.result-list { display: grid; gap: 10px; margin: 0; }
+.result-list div { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.result-list dt { color: var(--muted); }
+.result-list dd { margin: 0; font-family: var(--num); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.chart { width: 100%; height: auto; display: block; }
+.chart text { fill: var(--muted); font-size: 10px; font-family: var(--sans); }
+.legend-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.legend-row i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+
+.list { display: grid; }
+.list div { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.list div span:last-child { font-variant-numeric: tabular-nums; }
+.list div:last-child { border-bottom: 0; }
+.check { color: var(--ok); font-weight: 600; }
+
+.banner {
+  position: absolute;
+  top: 50px;
+  left: 10px;
+  right: 10px;
+  z-index: 6;
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 30px rgba(30, 30, 40, 0.2);
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+  align-items: start;
+  animation: drop 0.45s ease;
+  cursor: pointer;
+  text-align: left;
+  border: 0;
+}
+.banner .appicon { width: 34px; height: 34px; border-radius: 9px; background: var(--alert); display: grid; place-items: center; }
+.banner .appicon svg { width: 18px; height: 18px; }
+.banner strong { display: block; font-size: 13px; }
+.banner span { font-size: 13px; color: var(--muted); }
+@keyframes drop { from { transform: translateY(-120%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Apple Watch */
+.watch-wrap { display: grid; justify-items: center; gap: 56px; padding-top: 40px; }
+.watch {
+  position: relative;
+  width: 228px;
+  height: 272px;
+  border-radius: 62px;
+  background: var(--bezel);
+  padding: 14px;
+  box-shadow: 0 24px 50px rgba(30, 30, 40, 0.18);
+}
+.watch::before, .watch::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 46px;
+  background: var(--strap);
+  z-index: -1;
+}
+.watch::before { top: -40px; border-radius: 24px 24px 6px 6px; }
+.watch::after { bottom: -40px; border-radius: 6px 6px 24px 24px; }
+.crown {
+  position: absolute;
+  right: -9px;
+  top: 74px;
+  width: 11px;
+  height: 40px;
+  border-radius: 5px;
+  background: var(--bezel);
+}
+.watch-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 48px;
+  background: var(--w-bg);
+  color: var(--w-ink);
+  overflow: hidden;
+  padding: 14px 16px;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  font-size: 13px;
+  font-family: var(--sans);
+}
+.w-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--w-muted); font-variant-numeric: tabular-nums; padding: 0 6px; }
+.w-top b { color: var(--w-alert); font-weight: 600; }
+.ring-box { position: relative; width: 132px; height: 132px; margin: 0 auto; }
+.ring-box svg { position: absolute; inset: 0; }
+.ring-center { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; text-align: center; }
+.ring-center .n { font-family: var(--num); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+.ring-center .l { font-size: 11px; color: var(--w-muted); margin-top: 3px; }
+.w-state { text-align: center; font-size: 14px; font-weight: 600; }
+.w-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: var(--w-card);
+  color: var(--w-ink);
+  font-size: 13.5px;
+  cursor: pointer;
+  width: 100%;
+}
+.w-btn.primary { background: var(--w-alert); color: #ffffff; font-weight: 600; }
+.w-alert { display: grid; gap: 8px; padding-top: 6px; animation: tap 0.5s ease 2; }
+.w-alert .app { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: var(--w-alert); }
+.w-alert .app svg { width: 14px; height: 14px; }
+.w-alert .t { font-size: 16px; font-weight: 600; line-height: 1.2; }
+.w-alert .d { font-size: 12.5px; color: var(--w-muted); }
+@keyframes tap { 0%, 100% { transform: none; } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.w-kss { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.w-kss button { border: 0; border-radius: 50%; aspect-ratio: 1; max-width: 100%; background: var(--w-card); color: var(--w-ink); font-family: var(--num); font-size: 15px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
+.w-test { position: relative; height: 196px; border-radius: 30px; background: var(--w-card); display: grid; place-items: center; text-align: center; cursor: pointer; user-select: none; touch-action: manipulation; color: var(--w-muted); font-size: 12.5px; padding: 10px; }
+.w-test .target { width: 58px; height: 58px; background: var(--w-alert); box-shadow: 0 0 0 9px rgba(255, 90, 79, 0.22); }
+.watch-caption { font-size: 12.5px; color: var(--muted); text-align: center; max-width: 26ch; }
+
+.formula {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.formula b { color: var(--ink); font-weight: 600; }
+
+
+/* opt-in decorations, hidden in the base look */
+.status { position: relative; overflow: hidden; }
+.status > :not(.ecg):not(.mascot) { position: relative; z-index: 1; }
+.ecg, .mascot, .vitals, .head-cross, .ecg-paper, .ring-ticks, .w-mascot { display: none; }
+.ecg {
+  position: absolute;
+  right: -6px;
+  bottom: 8px;
+  width: 190px;
+  height: 40px;
+  z-index: 0;
+}
+.ecg path {
+  fill: none;
+  stroke: var(--state-ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  opacity: 0.35;
+  stroke-dasharray: 420;
+  animation: trace 3.2s linear infinite;
+}
+@keyframes trace { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+.vitals { gap: 6px; flex-wrap: wrap; }
+.vitals span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--num);
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.vitals b { color: var(--ink); font-weight: 500; }
+.live { width: 7px; height: 7px; border-radius: 50%; background: var(--alert); animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.head-cross {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--alert);
+  place-items: center;
+  margin-right: 8px;
+  vertical-align: 3px;
+}
+.head-cross svg { width: 15px; height: 15px; }
+.mascot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 70px;
+  height: 70px;
+}
+.mascot, .w-mascot svg { --m-ink: var(--state-ink); --m-bg: var(--surface); --m-dim: #d9cfd4; }
+.mascot .m-membrane, .w-mascot .m-membrane { fill: var(--m-bg); stroke: var(--m-ink); stroke-width: 2.4; stroke-linejoin: round; }
+.mascot .m-fill, .w-mascot .m-fill { fill: var(--m-ink); }
+.mascot .m-light, .w-mascot .m-light { fill: #ffffff; opacity: 0.65; }
+.mascot .m-org, .w-mascot .m-org { fill: var(--m-ink); opacity: 0.35; }
+.mascot .m-line, .w-mascot .m-line { fill: none; stroke: var(--m-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.mascot .m-tip, .w-mascot .m-tip { fill: var(--m-ink); }
+.mascot .m-dim, .w-mascot .m-dim { fill: var(--m-dim); stroke: var(--m-dim); }
+.mascot .m-ring, .w-mascot .m-ring { fill: none; stroke: var(--alert); stroke-width: 1.6; stroke-dasharray: 3 3; }
+.mascot .m-alert, .w-mascot .m-alert { fill: var(--alert); }
+.mascot .m-moon, .w-mascot .m-moon { fill: #ffd98c; }
+.mascot .m-z, .w-mascot .m-z { fill: var(--m-ink); font: 800 12px var(--sans); }
+.mascot .m-q, .w-mascot .m-q { fill: #ffffff; font: 800 10px var(--sans); }
+
+/* Střední + medical */
+:root[data-look="2m"] {
+  --num: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+:root[data-look="2m"] .ecg { display: block; }
+:root[data-look="2m"] .vitals { display: flex; }
+:root[data-look="2m"] .head-cross { display: inline-grid; }
+:root[data-look="2m"] .ecg-paper { display: inline; }
+:root[data-look="2m"] .ring-ticks { display: inline; }
+:root[data-look="2m"] .card h3::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--alert);
+  vertical-align: 1px;
+}
+:root[data-look="2m"] .tabbar button[aria-current="page"] { color: var(--alert); }
+:root[data-look="2m"] .btn { border-radius: 10px; }
+:root[data-look="2m"] .big-number, :root[data-look="2m"] .pair .value, :root[data-look="2m"] .metric .num { font-weight: 500; }
+:root[data-look="2m"] .status-top { justify-self: start; background: var(--state-ink); color: #ffffff; padding: 3px 10px 3px 4px; border-radius: 999px; }
+:root[data-look="2m"] .status-icon { width: 22px; height: 22px; color: var(--state-ink); }
+:root[data-look="2m"] .status-icon svg { width: 14px; height: 14px; }
+
+/* Střední + cute */
+:root[data-look="2c"] {
+  --bg: #fbf6f7;
+  --surface: #ffffff;
+  --surface-2: #fdf9fa;
+  --ink: #3a2f3a;
+  --muted: #9a8a96;
+  --line: #f0e4e8;
+  --alert: #ee5d62;
+  --alert-soft: #ffe7e8;
+  --ok: #38a173;
+  --ok-soft: #e2f5ea;
+  --aware: #c98a1b;
+  --aware-soft: #fff1d6;
+  --over: #6b6fd1;
+  --over-soft: #eeefff;
+  --feel: #f29ab0;
+  --bar-low: #ffd3d6;
+  --bar-ok: #c9ecd9;
+  --btn: #ee5d62;
+  --btn-ink: #ffffff;
+  --strap: #f6d4dc;
+  --w-alert: #ff7a7f;
+  --w-ok: #7fdcae;
+  --w-aware: #ffcf6b;
+  --w-over: #b3b6ff;
+  --sans: "Nunito", "Manrope", system-ui, -apple-system, sans-serif;
+  --num: "Nunito", "Manrope", system-ui, sans-serif;
+  --radius: 26px;
+  --radius-sm: 18px;
+  --card-shadow: 0 2px 4px rgba(238, 93, 98, 0.05), 0 10px 26px rgba(238, 93, 98, 0.08);
+  --card-border: 1px solid transparent;
+}
+:root[data-look="2c"] .mascot { display: block; }
+:root[data-look="2c"] .w-mascot { display: grid; place-items: center; }
+:root[data-look="2c"] .status { border: 0; padding-right: 92px; }
+:root[data-look="2c"] .status-icon { display: none; }
+:root[data-look="2c"] .phone-screen {
+  background:
+    radial-gradient(circle at 12% 6%, #ffe1e5 0, transparent 36%),
+    radial-gradient(circle at 92% 34%, #e6eeff 0, transparent 32%),
+    radial-gradient(circle at 20% 88%, #e3f6ec 0, transparent 30%),
+    var(--bg);
+}
+:root[data-look="2c"] .app-head h2 { font-weight: 800; }
+:root[data-look="2c"] .card h3 { text-transform: none; letter-spacing: 0.01em; font-size: 13px; font-weight: 700; }
+:root[data-look="2c"] .btn { box-shadow: 0 6px 14px rgba(238, 93, 98, 0.28); font-weight: 700; }
+:root[data-look="2c"] .tabbar { border-top: 0; border-radius: 26px 26px 0 0; box-shadow: 0 -6px 20px rgba(238, 93, 98, 0.07); }
+:root[data-look="2c"] .tabbar button[aria-current="page"] { color: var(--alert); }
+:root[data-look="2c"] .gauge-track { height: 10px; top: 11px; }
+:root[data-look="2c"] .gauge-dot { border-color: var(--alert); width: 20px; height: 20px; margin-left: -10px; top: 6px; }
+:root[data-look="2c"] .kss button { border-radius: 999px; }
+:root[data-look="2c"] .target { box-shadow: 0 0 0 14px var(--alert-soft), 0 0 0 30px rgba(238, 93, 98, 0.07); }
+:root[data-look="2c"] .seg button[aria-checked="true"] { box-shadow: 0 4px 10px rgba(238, 93, 98, 0.25); }
+.w-mascot { width: 38px; height: 38px; margin: -4px auto 0; }
+.w-mascot svg { width: 38px; height: 38px; }
+.w-mascot svg { --m-bg: var(--w-card); --m-dim: #4a4644; }
+:root[data-look="2c"] .ring-box { width: 118px; height: 118px; }
+
+@media (max-width: 720px) {
+  .stage { gap: 64px; }
+}
+@media (max-width: 400px) {
+  .phone { height: 740px; border-radius: 48px; padding: 9px; }
+  .phone-screen { border-radius: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="intro">
+    <p class="eyebrow"><a href="index.html" style="color:inherit">Somno</a> · klikací demo pro iPhone a Apple Watch</p>
+    <h1><img src="icon.png" alt="" style="width:0.85em;height:0.85em;border-radius:22%"><span id="appName">Somno</span></h1>
+    <p class="lede">Nadstavba nad daty, která už sbírá Apple Health. Hlídá rozdíl mezi tím, jak se cítíš, a tím, jak opravdu podáváš výkon, a ozve se, když tě pocit začne klamat.</p>
+  </header>
+
+  <section class="controls" aria-label="Ovládání ukázky">
+    <div>
+      <div class="control-label"><span id="scenarioLabel">Scénář</span></div>
+      <div class="seg" role="radiogroup" aria-labelledby="scenarioLabel" id="scenarios"></div>
+    </div>
+    <div>
+      <label class="control-label" for="timeSlider">Čas ve službě <output id="timeOut" for="timeSlider">03:40</output></label>
+      <input type="range" id="timeSlider" min="0" max="13" step="0.1667" value="8.67">
+    </div>
+    <p class="control-note">Data ze spánku, tepu a HRV jsou ukázková. Test pozornosti je skutečný: spusť kontrolu na telefonu nebo na hodinkách a zkus ho. Posuvníkem času projdeš noc a uvidíš, kdy se ozve varování.</p>
+  </section>
+
+  <main class="stage">
+    <div class="phone" aria-label="iPhone">
+      <div class="phone-screen" id="phoneScreen"></div>
+    </div>
+    <div class="watch-wrap">
+      <div class="watch" aria-label="Apple Watch">
+        <div class="crown"></div>
+        <div class="watch-screen" id="watchScreen"></div>
+      </div>
+      <p class="watch-caption">Hodinky ukazují index iluze a samy se ozvou, když je potřeba kontrola.</p>
+    </div>
+  </main>
+
+  <footer class="formula">
+    <span><b>V(t)</b> = S(t) + C(t) + f<sub>θ</sub>(x(t)), odhad zhoršení výkonu</span>
+    <span><b>P(t)</b> = (KSS − μ) / σ, pocit proti tvému normálu</span>
+    <span><b>I(t)</b> = V(t) − P(t), varování pokud I &gt; 1 a V &gt; 1</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const BASE = { rtMean: 285, rtSd: 28, kssMean: 3.4, kssSd: 1.2 };
+  const TAU_V = 1.0;
+  const TAU_I = 1.0;
+  const LAPSE_MS = 355;
+  const PHONE_TEST_MS = 30000;
+  const WATCH_TEST_MS = 20000;
+  const SLEEP_NEED = 7.5;
+
+  const SCENARIOS = {
+    den: { label: "Denní služba", title: "Denní služba", shiftStart: 7, wake: 6, span: 12, debt: 1.5, sleepHours: 7.67, hr: 66, hrv: 58, kss: 3, checkAt: 0.2, now: 7, theta: 0.1, sim: { median: 279, lapses: 0 } },
+    noc: { label: "3. noční", title: "3. noční služba", shiftStart: 19, wake: 14.5, span: 13, debt: 11, sleepHours: 4.87, hr: 74, hrv: 34, kss: 4, checkAt: 4.5, now: 8.67, theta: 0.1, sim: { median: 338, lapses: 2 } },
+    po24: { label: "Po 24 h službě", title: "24h služba", shiftStart: 7, wake: 6, span: 25, debt: 8, sleepHours: 6.17, hr: 79, hrv: 29, kss: 8, checkAt: 21.5, now: 22.17, theta: 0.1, sim: { median: 371, lapses: 4 } },
+    prece: { label: "Přeceňuje únavu", title: "Denní služba", shiftStart: 7, wake: 6, span: 12, debt: 3, sleepHours: 6.83, hr: 70, hrv: 49, kss: 7, checkAt: 2.5, now: 3, theta: 0.1, sim: { median: 281, lapses: 0 } },
+  };
+
+  const STATES = {
+    ok: { name: "V pořádku", text: "Pocit i výkon jsou ve tvém normálu.", action: "Pokračuj, ozvu se, až to bude potřeba" },
+    illusion: { name: "Iluze adaptace", text: "Cítíš se v pořádku, ale tvůj výkon je pod normálem.", action: "Zvaž pauzu nebo druhý pár očí" },
+    aware: { name: "Únava, o které víš", text: "Cítíš únavu a výkon ji potvrzuje.", action: "Naplánuj 20 min šlofík" },
+    over: { name: "Přeceňuješ únavu", text: "Cítíš se unaveně, ale výkon zatím drží.", action: "Další kontrola za 2 h" },
+  };
+
+  const STATE_ICON = {
+    illusion: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5 2.6 19.8h18.8z"/><path d="M12 10v4.4" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.6"/></svg>',
+    aware: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg>',
+    over: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor" stroke="none"/></svg>',
+  };
+  const STATE_KICKER = { illusion: "Varování", ok: "Stav", aware: "Pozor", over: "Stav" };
+  const CROSS_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" fill="#ffffff"/></svg>';
+
+  const ECG_LINE = '<svg class="ecg" viewBox="0 0 190 40" aria-hidden="true"><path d="M0 24H38l5-2 4 2h6l4-18 5 32 4-22 3 8h22l5-2 4 2h6l4-18 5 32 4-22 3 8h22l5-2 4 2h6l4-18 5 32 4-22 3 8h8"/></svg>';
+
+  const STATE_GLYPH = {
+    ok: '<path class="m-fill" d="M53 4l1.7 4.6 4.6 1.7-4.6 1.7L53 16.6l-1.7-4.6-4.6-1.7 4.6-1.7z"/>',
+    illusion: '<circle class="m-alert" cx="53" cy="11" r="7"/><path d="M53 7.5v4.2M53 14.6v.2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>',
+    aware: '<text class="m-z" x="47" y="16">z</text><text class="m-z" x="54" y="9" style="font-size:9px">z</text>',
+    over: '<circle class="m-fill" cx="53" cy="11" r="7"/><text class="m-q" x="53" y="14.6" text-anchor="middle">?</text>',
+  };
+
+  function cellMascot(stateKey) {
+    const organelleClass = stateKey === "illusion" || stateKey === "aware" ? "m-dim" : "m-org";
+    const squash = stateKey === "aware" ? ' transform="translate(0 4) scale(1 0.88)"' : "";
+    return `<g${squash}>
+      <path class="m-membrane" d="M31 7c8 0 14 2 19 7s8 11 7 19-5 14-11 18-13 7-20 5S12 50 9 44s-4-14-1-21 7-11 12-13 7-3 11-3z"/>
+      <rect class="${organelleClass}" x="40" y="18" width="10" height="5" rx="2.5" transform="rotate(32 45 20)"/>
+      <rect class="${organelleClass}" x="13" y="38" width="10" height="5" rx="2.5" transform="rotate(-24 18 40)"/>
+      <circle class="${organelleClass}" cx="19" cy="19" r="2.2"/>
+      <circle class="${organelleClass}" cx="44" cy="44" r="2.4"/>
+      <circle class="${organelleClass}" cx="36" cy="49" r="1.6"/>
+      <circle class="m-fill" cx="31" cy="31" r="9.5"/>
+      <circle class="m-light" cx="28" cy="28" r="3"/>
+      ${stateKey === "illusion" ? '<circle class="m-ring" cx="31" cy="31" r="14"/>' : ""}
+    </g>`;
+  }
+
+  function neuronMascot(stateKey) {
+    const tips = [[5, 13], [9, 6], [3, 33], [5, 43], [18, 5], [27, 5], [9, 50], [16, 55], [57, 47], [55, 55], [48, 57]];
+    const tipClass = (index) => {
+      if (stateKey === "aware") return "m-dim";
+      if (stateKey === "illusion" && index % 2 === 1) return "m-dim";
+      return "m-tip";
+    };
+    return `<path class="m-line" d="M18 25 10 14M10 14 5 13M10 14 9 6M17 32 7 37M7 37 3 33M7 37 5 43M23 22V11M23 11 18 5M23 11 27 5M20 38 13 48M13 48 9 50M13 48 16 55M31 34c7 4 11 10 19 13M50 47l7 0M50 47l5 8M50 47l-2 10"/>
+      ${tips.map(([x, y], index) => `<circle class="${tipClass(index)}" cx="${x}" cy="${y}" r="2.6"/>`).join("")}
+      <circle class="m-fill" cx="24" cy="30" r="9"/>
+      <circle class="m-light" cx="21.5" cy="27.5" r="2.6"/>`;
+  }
+
+  function heartMascot(stateKey) {
+    const beats = {
+      ok: "M14 31h8l3-7 4 14 4-18 3 11h14",
+      over: "M14 31h8l3-7 4 14 4-18 3 11h14",
+      illusion: "M14 31h9l2-3 3 5 3-4 3 2h14",
+      aware: "M14 32h11l2-2 2 2h21",
+    };
+    return `<path class="m-membrane" d="M32 55C20 46 7 37 7 23c0-8 6-14 13-14 5 0 9 3 12 7 3-4 7-7 12-7 7 0 13 6 13 14 0 14-13 23-25 32z"/>
+      <path class="m-line" d="${beats[stateKey]}"/>`;
+  }
+
+  let moonCounter = 0;
+  function moonMascot(stateKey) {
+    const shadowOffset = { ok: 44, over: 28, illusion: 19, aware: 10 }[stateKey];
+    moonCounter += 1;
+    const maskId = `moonMask${moonCounter}`;
+    return `<defs><mask id="${maskId}"><circle cx="30" cy="34" r="21" fill="#ffffff"/><circle cx="${30 + shadowOffset}" cy="${34 - shadowOffset / 4}" r="21" fill="#000000"/></mask></defs>
+      <circle class="m-membrane" cx="30" cy="34" r="21"/>
+      <circle class="m-moon" cx="30" cy="34" r="21" mask="url(#${maskId})"/>
+      <circle class="m-org" cx="22" cy="30" r="3"/>
+      <circle class="m-org" cx="30" cy="45" r="2.2"/>
+      <circle class="m-fill" cx="10" cy="12" r="1.4"/>
+      <circle class="m-fill" cx="18" cy="6" r="1"/>`;
+  }
+
+  const MASCOT_DRAWERS = { cell: cellMascot, neuron: neuronMascot, heart: heartMascot, moon: moonMascot };
+  const MASCOT_NAMES = { cell: "Buňka", neuron: "Neuron", heart: "Srdíčko", moon: "Měsíc" };
+  const APP_NAMES = ["Fatigo", "Somno", "Lapsus", "Adenosin", "Triáž", "Pulsus"];
+
+  function mascotSvg(stateKey, className) {
+    const drawer = MASCOT_DRAWERS[state.mascot] || cellMascot;
+    return `<svg class="${className}" viewBox="0 0 64 64" aria-hidden="true">${drawer(stateKey)}${STATE_GLYPH[stateKey]}</svg>`;
+  }
+
+  function statusCard(stateKey, suggested) {
+    const st = STATES[stateKey];
+    return `<section class="status" data-state="${stateKey}" aria-live="polite">
+        ${ECG_LINE}${mascotSvg(stateKey, "mascot")}
+        <div class="status-top"><span class="status-icon">${STATE_ICON[stateKey]}</span><span>${STATE_KICKER[stateKey]}</span></div>
+        <p class="state-name">${st.name}</p>
+        <p class="state-text">${st.text}</p>
+        <div class="status-actions"><span class="action">${st.action}</span>${suggested ? '<span class="pill-hint">Kontrola doporučena</span>' : ""}</div>
+      </section>`;
+  }
+
+  const KSS_LABELS = {
+    1: "extrémní bdělost",
+    2: "velmi vysoká bdělost",
+    3: "bdělost",
+    4: "spíš bdělost",
+    5: "ani bdělost, ani ospalost",
+    6: "první známky ospalosti",
+    7: "ospalost, bdělost bez námahy",
+    8: "ospalost, bdělost s námahou",
+    9: "silná ospalost, boj se spánkem",
+  };
+
+  const LOOKS = { "2": "Střední", "2m": "Střední + medical", "2c": "Střední + cute" };
+  function savedLook() {
+    try {
+      const saved = localStorage.getItem("jasno-look");
+      return saved && LOOKS[saved] ? saved : "2";
+    } catch (error) {
+      return "2";
+    }
+  }
+
+  function savedChoice(key, allowed, fallback) {
+    try {
+      const saved = localStorage.getItem(key);
+      return saved && allowed.includes(saved) ? saved : fallback;
+    } catch (error) {
+      return fallback;
+    }
+  }
+  function remember(key, value) {
+    try { localStorage.setItem(key, value); } catch (error) {}
+  }
+
+  const state = {
+    appName: "Somno",
+    mascot: "heart",
+    look: "2c",
+    scenarioKey: "noc",
+    t: 8.67,
+    initialTheta: 0.1,
+    checks: [],
+    tab: "today",
+    phoneCheck: null,
+    watchView: "home",
+    watchCheck: null,
+    banner: false,
+    lastStateKey: null,
+    testRunning: false,
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const scenario = () => SCENARIOS[state.scenarioKey];
+
+  function fmtClock(hours) {
+    const h = ((hours % 24) + 24) % 24;
+    const hh = Math.floor(h);
+    const mm = Math.round((h - hh) * 60);
+    const fixedH = mm === 60 ? hh + 1 : hh;
+    const fixedM = mm === 60 ? 0 : mm;
+    return String(fixedH % 24).padStart(2, "0") + ":" + String(fixedM).padStart(2, "0");
+  }
+  function fmtDuration(hours) {
+    const h = Math.floor(hours);
+    const m = Math.round((hours - h) * 60);
+    return h + " h " + String(m === 60 ? 0 : m).padStart(2, "0") + " min";
+  }
+  function fmtSigned(value) {
+    const rounded = Math.round(value * 10) / 10;
+    const sign = rounded > 0 ? "+" : rounded < 0 ? "−" : "";
+    return sign + Math.abs(rounded).toFixed(1).replace(".", ",");
+  }
+  function fmtDecimal(value, digits) {
+    return value.toFixed(digits).replace(".", ",");
+  }
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+
+  function modelAt(t) {
+    const sc = scenario();
+    const awake = sc.shiftStart - sc.wake + t;
+    const clock = (sc.shiftStart + t) % 24;
+    const S = 0.05 * (awake - 8) + 0.06 * sc.debt;
+    const C = 0.7 * Math.cos((2 * Math.PI * (clock - 4.5)) / 24);
+    return { awake, clock, S, C, V: S + C + thetaAt(t) };
+  }
+  function thetaAt(t) {
+    const done = state.checks.filter((check) => check.t <= t + 1e-6);
+    return done.length ? done[done.length - 1].thetaAfter : state.initialTheta;
+  }
+  function feelingFromKss(kss) {
+    return (kss - BASE.kssMean) / BASE.kssSd;
+  }
+  function lastCheckBefore(t) {
+    const done = state.checks.filter((check) => check.t <= t + 1e-6);
+    return done.length ? done[done.length - 1] : state.checks[0];
+  }
+  function classify(V, P) {
+    const I = V - P;
+    if (V > TAU_V && I > TAU_I) return "illusion";
+    if (V > TAU_V) return "aware";
+    if (P >= 1) return "over";
+    return "ok";
+  }
+  function snapshot(t) {
+    const model = modelAt(t);
+    const check = lastCheckBefore(t);
+    const P = feelingFromKss(check.kss);
+    const I = model.V - P;
+    return { ...model, P, I, check, stateKey: classify(model.V, P) };
+  }
+  function checkSuggested(snap) {
+    return state.t - snap.check.t >= 3 && snap.V > 0.8;
+  }
+
+  let bannerTimer = null;
+  function showBanner() {
+    state.banner = true;
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(() => {
+      state.banner = false;
+      if (!state.testRunning) renderPhone();
+    }, 7000);
+  }
+
+  function loadScenario(key) {
+    state.scenarioKey = key;
+    const sc = scenario();
+    state.initialTheta = sc.theta;
+    state.t = sc.now;
+    state.checks = [{ t: sc.checkAt, kss: sc.kss, median: null, lapses: null, thetaAfter: sc.theta }];
+    state.tab = "today";
+    state.phoneCheck = null;
+    state.watchCheck = null;
+    state.watchView = "home";
+    state.lastStateKey = snapshot(state.t).stateKey;
+    const startsInIllusion = state.lastStateKey === "illusion";
+    state.banner = false;
+    if (startsInIllusion) showBanner();
+    state.watchView = startsInIllusion ? "alert" : "home";
+    const slider = $("timeSlider");
+    slider.max = String(sc.span);
+    slider.value = String(sc.now);
+    renderAll();
+  }
+
+  /* ---------- icons ---------- */
+  const ICON = {
+    today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg>',
+    trend: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 17.5l5-5 4 3 8-8"/><path d="M15.5 7.5h5v5"/></svg>',
+    me: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.8 4.2-5.5 7.5-5.5s6.1 1.7 7.5 5.5"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg>',
+    debt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+    awake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',
+    night: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 0 0 17" fill="currentColor" stroke="none"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
+    wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12h4l2-5 3.5 10 2.5-7 1.5 2h5.5"/></svg>',
+  };
+
+  /* ---------- phone ---------- */
+  function statusBar(snap) {
+    return `<div class="statusbar"><span>${fmtClock(snap.clock)}</span><span style="display:flex;gap:6px;align-items:center">
+      <svg width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity="0.4"/></svg>
+    </span></div>`;
+  }
+
+  function tabBar() {
+    const tabs = [
+      ["today", "Dnes", ICON.today],
+      ["check", "Kontrola", ICON.check],
+      ["trend", "Vývoj", ICON.trend],
+      ["me", "Normál", ICON.me],
+    ];
+    return `<nav class="tabbar" aria-label="Záložky aplikace">${tabs
+      .map(([key, label, icon]) => `<button data-tab="${key}" ${state.tab === key ? 'aria-current="page"' : ""}>${icon}<span>${label}</span></button>`)
+      .join("")}</nav>`;
+  }
+
+  function gaugeHtml(value) {
+    const toPercent = (v) => ((clamp(v, -3, 3) + 3) / 6) * 100;
+    return `<div class="gauge" role="img" aria-label="Index iluze ${fmtSigned(value)}">
+      <div class="gauge-track"></div>
+      <div class="gauge-tick" style="left:${toPercent(TAU_I)}%"></div>
+      <div class="gauge-dot" style="left:${toPercent(value)}%"></div>
+    </div>
+    <div class="gauge-scale"><span>pocit horší</span><span class="gauge-threshold" style="left:${toPercent(TAU_I)}%">práh</span><span>výkon horší</span></div>`;
+  }
+
+  function minibar(value) {
+    const percent = ((clamp(value, -3, 3) + 3) / 6) * 100;
+    return `<div class="minibar"><i></i><span style="left:${percent}%"></span></div>`;
+  }
+
+  function todayView(snap) {
+    const sc = scenario();
+    const st = STATES[snap.stateKey];
+    const sinceCheck = state.t - snap.check.t;
+    const suggested = checkSuggested(snap);
+    const inNight = snap.clock >= 1 && snap.clock <= 7;
+    return `
+      <div class="app-head"><h2><span class="head-cross">${CROSS_ICON}</span>Dnes</h2><p>${sc.title}<br>${fmtClock(snap.clock)}</p></div>
+      <div class="vitals" aria-label="Aktuální hodnoty">
+        <span><i class="live"></i>HR <b>${sc.hr}</b> bpm</span>
+        <span>HRV <b>${sc.hrv}</b> ms</span>
+        <span>Vzhůru <b>${fmtDuration(snap.awake)}</b></span>
+      </div>
+      ${statusCard(snap.stateKey, suggested)}
+      <section class="card">
+        <div class="row-between"><h3>Index iluze I(t)</h3><span class="big-number ${snap.stateKey === "illusion" ? "is-alert" : ""}">${fmtSigned(snap.I)}</span></div>
+        ${gaugeHtml(snap.I)}
+      </section>
+      <div class="pair">
+        <section class="card">
+          <h3>Výkon V(t)</h3>
+          <div class="value ${snap.V > TAU_V ? "is-alert" : ""}">${fmtSigned(snap.V)} σ</div>
+          <div class="verdict">${snap.V > TAU_V ? "pod tvým normálem" : "v normálu"}</div>
+          ${minibar(snap.V)}
+        </section>
+        <section class="card">
+          <h3>Pocit P(t)</h3>
+          <div class="value">${fmtSigned(snap.P)} σ</div>
+          <div class="verdict">${snap.P >= 1 ? "ospalejší než obvykle" : "v normálu"}</div>
+          ${minibar(snap.P)}
+        </section>
+      </div>
+      <section class="card check-row">
+        <div>
+          <h3 style="margin-bottom:4px">Poslední kontrola</h3>
+          <div class="small">před ${fmtDuration(Math.max(0, sinceCheck))}, ospalost ${snap.check.kss}/9</div>
+        </div>
+        <button class="btn" data-action="start-phone-check">Kontrola</button>
+      </section>
+      <section class="card">
+        <h3>Z Apple Health</h3>
+        <div class="metrics">
+          <div class="metric"><span class="label">${ICON.moon}Poslední spánek</span><span class="num">${fmtDuration(sc.sleepHours)}</span><span class="sub">potřeba ${fmtDecimal(SLEEP_NEED, 1)} h</span></div>
+          <div class="metric"><span class="label">${ICON.debt}Dluh za 14 dní</span><span class="num">${fmtDecimal(sc.debt, 1)} h</span><span class="sub">chybějící spánek</span></div>
+          <div class="metric"><span class="label">${ICON.awake}Vzhůru</span><span class="num">${fmtDuration(snap.awake)}</span><span class="sub">od probuzení</span></div>
+          <div class="metric"><span class="label">${ICON.night}Biologická noc</span><span class="num">${inNight ? "ano" : "ne"}</span><span class="sub">minimum kolem 4:30</span></div>
+          <div class="metric"><span class="label">${ICON.heart}Tep</span><span class="num">${sc.hr} bpm</span><span class="sub">normál 64</span></div>
+          <div class="metric"><span class="label">${ICON.wave}HRV</span><span class="num">${sc.hrv} ms</span><span class="sub">normál 52 ms</span></div>
+        </div>
+      </section>`;
+  }
+
+  function stepsHtml(active) {
+    return `<div class="steps" aria-hidden="true">${[0, 1, 2].map((i) => `<span class="${i <= active ? "on" : ""}"></span>`).join("")}</div>`;
+  }
+
+  function checkView(snap) {
+    const check = state.phoneCheck;
+    if (!check) {
+      return `
+        <div class="app-head"><h2>Kontrola</h2><p>do 1 minuty</p></div>
+        <section class="card" style="display:grid;gap:10px">
+          <p style="margin:0">Jedním klikem ohodnotíš, jak ospale se cítíš, a pak 30 sekund ťukáš na kruh, jakmile se objeví.</p>
+          <p class="small muted" style="margin:0">Výsledek porovnám s tvým normálem, ne s ostatními.</p>
+          <button class="btn block" data-action="start-phone-check">Začít kontrolu</button>
+        </section>`;
+    }
+    if (check.step === "kss") {
+      return `
+        <div class="app-head"><h2>Kontrola</h2><p>krok 1 ze 2</p></div>
+        ${stepsHtml(0)}
+        <p style="margin:0">Jak ospale se teď cítíš?</p>
+        <div class="kss" role="group" aria-label="Karolinská škála ospalosti">
+          ${Object.entries(KSS_LABELS).map(([value, label]) => `<button data-kss="${value}"><b>${value}</b><span>${label}</span></button>`).join("")}
+        </div>`;
+    }
+    if (check.step === "test") {
+      return `
+        <div class="app-head"><h2>Kontrola</h2><p>krok 2 ze 2</p></div>
+        ${stepsHtml(1)}
+        <div class="progress"><span id="phoneProgress"></span></div>
+        <div class="test-area" id="phoneTest" tabindex="0" role="button" aria-label="Plocha testu pozornosti">
+          <p class="hint" id="phoneHint">Ťukni sem a test začne. Pak ťukej na kruh, hned jak se objeví.</p>
+        </div>
+        <button class="linkish" data-action="simulate-phone">Přeskočit a simulovat výsledek</button>`;
+    }
+    const result = check.result;
+    const st = STATES[result.stateKey];
+    return `
+      <div class="app-head"><h2>Hotovo</h2><p>${fmtClock(snap.clock)}</p></div>
+      ${stepsHtml(2)}
+      ${statusCard(result.stateKey, false)}
+      <section class="card">
+        <dl class="result-list">
+          <div><dt>Reakční doba (medián)</dt><dd>${result.median} ms</dd></div>
+          <div><dt>Tvůj normál</dt><dd>${BASE.rtMean} ms</dd></div>
+          <div><dt>Výpadky nad ${LAPSE_MS} ms</dt><dd>${result.lapses}</dd></div>
+          <div><dt>Předčasná ťuknutí</dt><dd>${result.falseStarts}</dd></div>
+          <div><dt>Ospalost</dt><dd>${result.kss}/9 (normál ${fmtDecimal(BASE.kssMean, 1)})</dd></div>
+          <div><dt>Index iluze</dt><dd>${fmtSigned(result.I)}</dd></div>
+        </dl>
+      </section>
+      <button class="btn block" data-action="finish-phone-check">Hotovo</button>`;
+  }
+
+  function trendView(snap) {
+    return `
+      <div class="app-head"><h2>Vývoj</h2><p>tato služba</p></div>
+      <section class="card">
+        <h3>Výkon a pocit během služby</h3>
+        ${shiftChart(snap)}
+        <div class="legend-row">
+          <span><i style="background:var(--ink)"></i>výkon V(t)</span>
+          <span><i style="background:var(--feel)"></i>pocit P(t)</span>
+          <span><i style="background:var(--alert-soft);height:8px"></i>iluze</span>
+        </div>
+      </section>
+      <section class="card">
+        <h3>Spánek za 14 dní</h3>
+        ${sleepChart()}
+        <p class="small muted" style="margin:8px 0 0">Čárkovaná čára je tvoje potřeba ${fmtDecimal(SLEEP_NEED, 1)} h. Chybí ${fmtDecimal(scenario().debt, 1)} h.</p>
+      </section>`;
+  }
+
+  function shiftChart(snap) {
+    const sc = scenario();
+    const width = 300, height = 170, left = 26, right = 8, top = 10, bottom = 22;
+    const plotW = width - left - right, plotH = height - top - bottom;
+    const yMin = -2, yMax = 3;
+    const x = (t) => left + (t / sc.span) * plotW;
+    const y = (v) => top + ((yMax - clamp(v, yMin, yMax)) / (yMax - yMin)) * plotH;
+    const steps = 120;
+    let vPath = "", pPath = "", shade = "";
+    for (let i = 0; i <= steps; i++) {
+      const t = (i / steps) * sc.span;
+      const s = snapshot(t);
+      vPath += (i ? "L" : "M") + x(t).toFixed(1) + " " + y(s.V).toFixed(1);
+      pPath += (i ? "L" : "M") + x(t).toFixed(1) + " " + y(s.P).toFixed(1);
+      if (s.stateKey === "illusion") {
+        shade += `<rect x="${x(t).toFixed(1)}" y="${top}" width="${(plotW / steps + 0.6).toFixed(1)}" height="${plotH}" fill="var(--alert-soft)"/>`;
+      }
+    }
+    let grid = "";
+    for (let v = yMin; v <= yMax; v++) {
+      grid += `<line x1="${left}" x2="${width - right}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/>`;
+      grid += `<text x="${left - 6}" y="${y(v) + 3}" text-anchor="end">${v > 0 ? "+" + v : v < 0 ? "−" + Math.abs(v) : "0"}</text>`;
+    }
+    let ticks = "";
+    const tickEvery = sc.span > 16 ? 4 : 2;
+    for (let t = 0; t <= sc.span + 1e-6; t += tickEvery) {
+      ticks += `<text x="${x(t)}" y="${height - 6}" text-anchor="middle">${fmtClock(sc.shiftStart + t)}</text>`;
+    }
+    const checkDots = state.checks
+      .map((check) => `<circle cx="${x(check.t)}" cy="${y(feelingFromKss(check.kss))}" r="3.5" fill="var(--surface)" stroke="var(--feel)" stroke-width="2"/>`)
+      .join("");
+    return `<svg class="chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Graf výkonu a pocitu během služby">
+      <defs>
+        <pattern id="ecgPaperSmall" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M6 0H0V6" fill="none" stroke="var(--grid-line)" stroke-width="0.4"/></pattern>
+        <pattern id="ecgPaper" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="url(#ecgPaperSmall)"/><path d="M30 0H0V30" fill="none" stroke="var(--grid-line)" stroke-width="0.9"/></pattern>
+      </defs>
+      <rect class="ecg-paper" x="${left}" y="${top}" width="${plotW}" height="${plotH}" fill="url(#ecgPaper)"/>
+      ${shade}${grid}
+      <line x1="${left}" x2="${width - right}" y1="${y(TAU_V)}" y2="${y(TAU_V)}" stroke="var(--alert)" stroke-dasharray="3 3"/>
+      <path d="${pPath}" fill="none" stroke="var(--feel)" stroke-width="2"/>
+      <path d="${vPath}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      ${checkDots}
+      <line x1="${x(state.t)}" x2="${x(state.t)}" y1="${top}" y2="${top + plotH}" stroke="var(--ink)" stroke-width="1"/>
+      <circle cx="${x(state.t)}" cy="${y(snap.V)}" r="4" fill="var(--ink)"/>
+      ${ticks}
+    </svg>`;
+  }
+
+  function sleepSeries() {
+    const sc = scenario();
+    const values = [];
+    for (let i = 0; i < 13; i++) values.push(SLEEP_NEED + 0.9 * Math.sin(i * 1.7 + sc.debt));
+    values.push(sc.sleepHours);
+    const currentDebt = values.reduce((sum, v) => sum + (SLEEP_NEED - v), 0);
+    const correction = (sc.debt - currentDebt) / 13;
+    for (let i = 0; i < 13; i++) values[i] = clamp(values[i] - correction, 3.5, 9.5);
+    return values;
+  }
+
+  function sleepChart() {
+    const values = sleepSeries();
+    const width = 300, height = 130, left = 22, right = 6, top = 8, bottom = 18;
+    const plotW = width - left - right, plotH = height - top - bottom;
+    const yMax = 10;
+    const y = (v) => top + (1 - v / yMax) * plotH;
+    const barGap = 4, barW = plotW / values.length - barGap;
+    let bars = "";
+    values.forEach((v, i) => {
+      const bx = left + i * (barW + barGap) + barGap / 2;
+      const isLast = i === values.length - 1;
+      bars += `<rect x="${bx.toFixed(1)}" y="${y(v).toFixed(1)}" width="${barW.toFixed(1)}" height="${(top + plotH - y(v)).toFixed(1)}" rx="3" fill="${isLast ? "var(--feel)" : v < SLEEP_NEED ? "var(--bar-low)" : "var(--bar-ok)"}"/>`;
+    });
+    let grid = "";
+    [0, 4, 8].forEach((v) => {
+      grid += `<line x1="${left}" x2="${width - right}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`;
+      grid += `<text x="${left - 5}" y="${y(v) + 3}" text-anchor="end">${v} h</text>`;
+    });
+    return `<svg class="chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Spánek za posledních 14 dní">
+      ${grid}${bars}
+      <line x1="${left}" x2="${width - right}" y1="${y(SLEEP_NEED)}" y2="${y(SLEEP_NEED)}" stroke="var(--ink)" stroke-dasharray="4 3"/>
+      <text x="${left}" y="${height - 4}">před 14 dny</text>
+      <text x="${width - right}" y="${height - 4}" text-anchor="end">dnes</text>
+    </svg>`;
+  }
+
+  function meView() {
+    return `
+      <div class="app-head"><h2>Tvůj normál</h2><p>kalibrace hotová</p></div>
+      <section class="card">
+        <h3>Z odpočatých kontrol</h3>
+        <div class="list">
+          <div><span>Reakční doba</span><span>${BASE.rtMean} ± ${BASE.rtSd} ms</span></div>
+          <div><span>Ospalost (KSS)</span><span>${fmtDecimal(BASE.kssMean, 1)} ± ${fmtDecimal(BASE.kssSd, 1)}</span></div>
+          <div><span>Kontroly v kalibraci</span><span>14 z 14</span></div>
+          <div><span>Osobní korekce θ</span><span>${fmtSigned(thetaAt(state.t))}</span></div>
+        </div>
+      </section>
+      <section class="card">
+        <h3>Prahy varování</h3>
+        <div class="list">
+          <div><span>Výkon V(t) nad</span><span>+1,0 σ</span></div>
+          <div><span>Index iluze I(t) nad</span><span>+1,0 σ</span></div>
+        </div>
+      </section>
+      <section class="card">
+        <h3>Zdroje dat</h3>
+        <div class="list">
+          <div><span>Spánek (Apple Health)</span><span class="check">zapnuto</span></div>
+          <div><span>Tep a HRV (Apple Watch)</span><span class="check">zapnuto</span></div>
+          <div><span>Rychlost psaní</span><span class="muted">vypnuto</span></div>
+        </div>
+      </section>
+      <section class="card">
+        <h3>Soukromí</h3>
+        <p style="margin:0" class="small">Data zůstávají v tvém telefonu. Zaměstnavatel nevidí nic, ani souhrny.</p>
+      </section>`;
+  }
+
+  function renderPhone() {
+    const snap = snapshot(state.t);
+    let body = "";
+    if (state.tab === "today") body = todayView(snap);
+    if (state.tab === "check") body = checkView(snap);
+    if (state.tab === "trend") body = trendView(snap);
+    if (state.tab === "me") body = meView();
+    const banner = state.banner
+      ? `<button class="banner" data-action="open-banner"><span class="appicon">${CROSS_ICON}</span><span><strong>${state.appName}</strong><span>Cítíš se v pořádku, ale výkon je pod tvým normálem. Máš minutu na kontrolu?</span></span></button>`
+      : "";
+    $("phoneScreen").innerHTML = `<div class="island"></div>${banner}${statusBar(snap)}<div class="phone-body">${body}</div>${tabBar()}`;
+  }
+
+  /* ---------- watch ---------- */
+  const WATCH_COLORS = { ok: "var(--w-ok)", illusion: "var(--w-alert)", aware: "var(--w-aware)", over: "var(--w-over)" };
+  const WATCH_NAMES = { ok: "V pořádku", illusion: "Iluze adaptace", aware: "Únava, o které víš", over: "Přeceňuješ únavu" };
+
+  function ring(snap) {
+    const radius = 56, circumference = 2 * Math.PI * radius;
+    const fraction = (clamp(snap.I, -3, 3) + 3) / 6;
+    const color = WATCH_COLORS[snap.stateKey];
+    return `<div class="ring-box">
+      <svg viewBox="0 0 132 132" aria-hidden="true">
+        <g class="ring-ticks">${Array.from({ length: 36 }, (_, i) => {
+          const angle = (i / 36) * 2 * Math.PI;
+          const inner = i % 9 === 0 ? 40 : 44;
+          return `<line x1="${(66 + inner * Math.sin(angle)).toFixed(1)}" y1="${(66 - inner * Math.cos(angle)).toFixed(1)}" x2="${(66 + 47 * Math.sin(angle)).toFixed(1)}" y2="${(66 - 47 * Math.cos(angle)).toFixed(1)}" stroke="#4a4644" stroke-width="1.2"/>`;
+        }).join("")}</g>
+        <circle cx="66" cy="66" r="${radius}" fill="none" stroke="#2a2725" stroke-width="10"/>
+        <circle cx="66" cy="66" r="${radius}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round"
+          stroke-dasharray="${(fraction * circumference).toFixed(1)} ${circumference.toFixed(1)}" transform="rotate(-90 66 66)"/>
+      </svg>
+      <div class="ring-center"><div><div class="n">${fmtSigned(snap.I)}</div><div class="l">index iluze</div></div></div>
+    </div>`;
+  }
+
+  function renderWatch() {
+    const snap = snapshot(state.t);
+    const screen = $("watchScreen");
+    const top = `<div class="w-top"><b>${state.appName}</b><span>${fmtClock(snap.clock)}</span></div>`;
+    if (state.watchView === "alert") {
+      screen.innerHTML = `<div class="w-alert" role="alert">
+        <span class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.6 19.8h18.8z" fill="currentColor"/><path d="M12 10v4.4M12 16.6v.4" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></svg>${state.appName.toUpperCase()}</span>
+        <span class="t">Cítíš se OK, ale výkon klesá</span>
+        <span class="d">Index iluze ${fmtSigned(snap.I)}. Kontrola zabere do 1 minuty.</span>
+        <button class="w-btn primary" data-action="watch-start">Kontrola</button>
+        <button class="w-btn" data-action="watch-later">Později</button>
+      </div>`;
+      return;
+    }
+    if (state.watchView === "kss") {
+      screen.innerHTML = `${top}<div style="text-align:center;font-size:13px">Ospalost teď?</div>
+        <div class="w-kss" role="group" aria-label="Ospalost od 1 do 9">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((v) => `<button data-wkss="${v}" aria-label="${v}, ${KSS_LABELS[v]}">${v}</button>`).join("")}</div>`;
+      return;
+    }
+    if (state.watchView === "test") {
+      screen.innerHTML = `${top}<div class="w-test" id="watchTest" tabindex="0" role="button" aria-label="Test pozornosti na hodinkách"><span id="watchHint">Ťukni a začni. Pak ťukej na kruh.</span></div>`;
+      return;
+    }
+    if (state.watchView === "result" && state.watchCheck && state.watchCheck.result) {
+      const result = state.watchCheck.result;
+      screen.innerHTML = `${top}
+        <div style="text-align:center;display:grid;gap:4px;padding-top:6px">
+          <div style="font-size:12px;color:var(--w-muted)">Reakce</div>
+          <div style="font-size:30px;font-weight:500;font-variant-numeric:tabular-nums">${result.median} ms</div>
+          <div style="font-size:12px;color:var(--w-muted)">výpadky: ${result.lapses} · normál ${BASE.rtMean} ms</div>
+          <div class="w-state" style="color:${WATCH_COLORS[result.stateKey]};margin-top:6px">${WATCH_NAMES[result.stateKey]}</div>
+        </div>
+        <button class="w-btn" data-action="watch-home" style="margin-top:6px">Hotovo</button>`;
+      return;
+    }
+    const suggested = checkSuggested(snap);
+    screen.innerHTML = `${top}${ring(snap)}
+      <div class="w-mascot" style="--state-ink:${WATCH_COLORS[snap.stateKey]}">${mascotSvg(snap.stateKey, "")}</div>
+      <div class="w-state" style="color:${WATCH_COLORS[snap.stateKey]}">${WATCH_NAMES[snap.stateKey]}</div>
+      <button class="w-btn ${suggested ? "primary" : ""}" data-action="watch-start">${suggested ? "Máš minutu? Kontrola" : "Kontrola"}</button>`;
+  }
+
+  function renderLookButtons() {
+    document.documentElement.dataset.look = state.look;
+    if (!$("looks")) return;
+    $("looks").innerHTML = Object.entries(LOOKS)
+      .map(([key, label]) => `<button role="radio" aria-checked="${key === state.look}" data-look="${key}">${label}</button>`)
+      .join("");
+  }
+
+  function renderNameAndMascotButtons() {
+    $("appName").textContent = state.appName;
+    if (!$("names")) return;
+    $("names").innerHTML = APP_NAMES
+      .map((name) => `<button role="radio" aria-checked="${name === state.appName}" data-name="${name}">${name}</button>`)
+      .join("");
+    $("mascots").innerHTML = Object.entries(MASCOT_NAMES)
+      .map(([key, label]) => `<button role="radio" aria-checked="${key === state.mascot}" data-mascot="${key}">${label}</button>`)
+      .join("");
+  }
+
+  function renderAll() {
+    renderLookButtons();
+    renderNameAndMascotButtons();
+    renderScenarioButtons();
+    $("timeOut").value = fmtClock(scenario().shiftStart + state.t);
+    $("timeOut").textContent = fmtClock(scenario().shiftStart + state.t);
+    renderPhone();
+    renderWatch();
+  }
+
+  function renderScenarioButtons() {
+    $("scenarios").innerHTML = Object.entries(SCENARIOS)
+      .map(([key, sc]) => `<button role="radio" aria-checked="${key === state.scenarioKey}" data-scenario="${key}">${sc.label}</button>`)
+      .join("");
+  }
+
+  /* ---------- reaction test ---------- */
+  function runReactionTest(options) {
+    const area = $(options.areaId);
+    const hint = $(options.hintId);
+    const progress = options.progressId ? $(options.progressId) : null;
+    const reactionTimes = [];
+    let falseStarts = 0;
+    let started = false;
+    let shownAt = null;
+    let targetEl = null;
+    let nextTimer = null;
+    let tickTimer = null;
+    let startAt = 0;
+    let finished = false;
+
+    function placeTarget() {
+      if (finished) return;
+      targetEl = document.createElement("div");
+      targetEl.className = "target";
+      const box = area.getBoundingClientRect();
+      const size = options.targetSize;
+      const maxX = Math.max(0, box.width - size - 24);
+      const maxY = Math.max(0, box.height - size - 24);
+      targetEl.style.left = 12 + Math.random() * maxX + "px";
+      targetEl.style.top = 12 + Math.random() * maxY + "px";
+      area.appendChild(targetEl);
+      shownAt = performance.now();
+    }
+    function scheduleNext() {
+      const delay = 1500 + Math.random() * 2500;
+      nextTimer = setTimeout(placeTarget, delay);
+    }
+    function finish() {
+      finished = true;
+      clearTimeout(nextTimer);
+      clearInterval(tickTimer);
+      area.removeEventListener("pointerdown", onPress);
+      area.removeEventListener("keydown", onKey);
+      const sorted = reactionTimes.slice().sort((a, b) => a - b);
+      const median = sorted.length ? Math.round(sorted[Math.floor(sorted.length / 2)]) : 600;
+      const lapses = reactionTimes.filter((rt) => rt > LAPSE_MS).length;
+      options.onDone({ median, lapses, falseStarts, count: reactionTimes.length });
+    }
+    function onPress(event) {
+      if (event) event.preventDefault();
+      if (!started) {
+        started = true;
+        hint.remove();
+        startAt = performance.now();
+        tickTimer = setInterval(() => {
+          const elapsed = performance.now() - startAt;
+          if (progress) progress.style.width = Math.min(100, (elapsed / options.durationMs) * 100) + "%";
+          if (elapsed >= options.durationMs && !targetEl) finish();
+        }, 100);
+        scheduleNext();
+        return;
+      }
+      if (targetEl) {
+        reactionTimes.push(performance.now() - shownAt);
+        targetEl.remove();
+        targetEl = null;
+        if (performance.now() - startAt >= options.durationMs) finish();
+        else scheduleNext();
+      } else {
+        falseStarts += 1;
+        const flash = document.createElement("div");
+        flash.className = "flash";
+        flash.textContent = "Moc brzy, počkej na kruh";
+        area.appendChild(flash);
+        setTimeout(() => flash.remove(), 700);
+      }
+    }
+    function onKey(event) {
+      if (event.key === " " || event.key === "Enter") onPress(event);
+    }
+    area.addEventListener("pointerdown", onPress);
+    area.addEventListener("keydown", onKey);
+    return { cancel: () => { finished = true; clearTimeout(nextTimer); clearInterval(tickTimer); } };
+  }
+
+  function performanceScore(median, lapses) {
+    return clamp((median - BASE.rtMean) / BASE.rtSd + 0.3 * lapses, -2, 4);
+  }
+
+  function applyCheck(kss, testResult) {
+    const before = modelAt(state.t);
+    const measured = performanceScore(testResult.median, testResult.lapses);
+    const thetaAfter = clamp(thetaAt(state.t) + 0.4 * (measured - before.V), -1.5, 2.5);
+    state.checks = state.checks.filter((check) => Math.abs(check.t - state.t) > 1e-6);
+    state.checks.push({ t: state.t, kss, median: testResult.median, lapses: testResult.lapses, thetaAfter });
+    state.checks.sort((a, b) => a.t - b.t);
+    const after = snapshot(state.t);
+    state.lastStateKey = after.stateKey;
+    state.banner = false;
+    return { ...testResult, kss, I: after.I, stateKey: after.stateKey };
+  }
+
+  /* ---------- events ---------- */
+  function startPhoneCheck() {
+    state.tab = "check";
+    state.phoneCheck = { step: "kss", kss: null };
+    state.banner = false;
+    renderAll();
+  }
+
+  function startPhoneTest() {
+    state.testRunning = true;
+    $("timeSlider").disabled = true;
+    state.phoneCheck.runner = runReactionTest({
+      areaId: "phoneTest",
+      hintId: "phoneHint",
+      progressId: "phoneProgress",
+      durationMs: PHONE_TEST_MS,
+      targetSize: 88,
+      onDone: (testResult) => finishPhoneTest(testResult),
+    });
+  }
+
+  function finishPhoneTest(testResult) {
+    state.testRunning = false;
+    $("timeSlider").disabled = false;
+    state.phoneCheck.result = applyCheck(state.phoneCheck.kss, testResult);
+    state.phoneCheck.step = "result";
+    renderAll();
+  }
+
+  function startWatchCheck() {
+    state.watchView = "kss";
+    state.watchCheck = { kss: null };
+    renderWatch();
+  }
+
+  function startWatchTest() {
+    state.testRunning = true;
+    $("timeSlider").disabled = true;
+    state.watchCheck.runner = runReactionTest({
+      areaId: "watchTest",
+      hintId: "watchHint",
+      progressId: null,
+      durationMs: WATCH_TEST_MS,
+      targetSize: 58,
+      onDone: (testResult) => {
+        state.testRunning = false;
+        $("timeSlider").disabled = false;
+        state.watchCheck.result = applyCheck(state.watchCheck.kss, testResult);
+        state.watchView = "result";
+        renderAll();
+      },
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target.closest("button");
+    if (!target) return;
+    if (target.dataset.name) {
+      state.appName = target.dataset.name;
+      remember("app-name", state.appName);
+      renderAll();
+      return;
+    }
+    if (target.dataset.mascot) {
+      state.mascot = target.dataset.mascot;
+      state.look = "2c";
+      remember("app-mascot", state.mascot);
+      remember("jasno-look", state.look);
+      if (state.watchView === "alert") state.watchView = "home";
+      renderAll();
+      return;
+    }
+    if (target.dataset.look) {
+      state.look = target.dataset.look;
+      try { localStorage.setItem("jasno-look", state.look); } catch (error) {}
+      renderLookButtons();
+      return;
+    }
+    if (target.dataset.scenario) {
+      if (state.testRunning) return;
+      loadScenario(target.dataset.scenario);
+      return;
+    }
+    if (target.dataset.tab) {
+      if (state.testRunning) return;
+      state.tab = target.dataset.tab;
+      if (state.tab === "check" && state.phoneCheck && state.phoneCheck.step === "result") state.phoneCheck = null;
+      renderPhone();
+      return;
+    }
+    if (target.dataset.kss) {
+      state.phoneCheck.kss = Number(target.dataset.kss);
+      state.phoneCheck.step = "test";
+      renderPhone();
+      startPhoneTest();
+      return;
+    }
+    if (target.dataset.wkss) {
+      state.watchCheck.kss = Number(target.dataset.wkss);
+      state.watchView = "test";
+      renderWatch();
+      startWatchTest();
+      return;
+    }
+    const action = target.dataset.action;
+    if (action === "start-phone-check" || action === "open-banner") startPhoneCheck();
+    if (action === "simulate-phone") {
+      if (state.phoneCheck.runner) state.phoneCheck.runner.cancel();
+      const sim = scenario().sim;
+      finishPhoneTest({ median: sim.median, lapses: sim.lapses, falseStarts: 0, count: 9 });
+    }
+    if (action === "finish-phone-check") {
+      state.phoneCheck = null;
+      state.tab = "today";
+      renderAll();
+    }
+    if (action === "watch-start") {
+      state.banner = false;
+      startWatchCheck();
+      renderPhone();
+    }
+    if (action === "watch-later") {
+      state.watchView = "home";
+      renderWatch();
+    }
+    if (action === "watch-home") {
+      state.watchView = "home";
+      state.watchCheck = null;
+      renderWatch();
+    }
+  });
+
+  $("timeSlider").addEventListener("input", (event) => {
+    if (state.testRunning) return;
+    state.t = Number(event.target.value);
+    const snap = snapshot(state.t);
+    if (snap.stateKey === "illusion" && state.lastStateKey !== "illusion") {
+      showBanner();
+      if (state.watchView === "home") state.watchView = "alert";
+    }
+    if (snap.stateKey !== "illusion") {
+      state.banner = false;
+      if (state.watchView === "alert") state.watchView = "home";
+    }
+    state.lastStateKey = snap.stateKey;
+    renderAll();
+  });
+
+  loadScenario("noc");
+})();
+</script>
+</body>
+</html>

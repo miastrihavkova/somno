@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Somno</title>
+<meta name="description" content="Somno is an open source iPhone and Apple Watch app that warns you when the illusion of adaptation hides how tired you really are.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Somno">
+<meta property="og:description" content="Feeling fine? Your reaction time might disagree.">
+<meta property="og:image" content="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+/* Layout: one calm column with a playful hero, then short sections that each answer one question. Deliberately light. */
+:root {
+  color-scheme: light;
+  --bg: #fbf6f7;
+  --surface: #ffffff;
+  --ink: #3a2f3a;
+  --muted: #8f7f8b;
+  --line: #f0e4e8;
+  --alert: #ee5d62;
+  --alert-soft: #ffe7e8;
+  --ok: #38a173;
+  --ok-soft: #e2f5ea;
+  --aware: #c98a1b;
+  --aware-soft: #fff1d6;
+  --over: #6b6fd1;
+  --over-soft: #eeefff;
+  --feel: #f29ab0;
+  --font: "Nunito", "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --shadow: 0 2px 4px rgba(238, 93, 98, 0.05), 0 12px 30px rgba(238, 93, 98, 0.09);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.55;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 8% 4%, #ffe1e5 0, transparent 32%),
+    radial-gradient(circle at 96% 22%, #e7eeff 0, transparent 28%),
+    radial-gradient(circle at 12% 90%, #e3f6ec 0, transparent 26%);
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--alert); outline-offset: 3px; border-radius: 8px; }
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 18px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px; text-decoration: none; }
+.brand img { width: 36px; height: 36px; border-radius: 10px; }
+nav.links { display: flex; align-items: center; gap: 18px; font-weight: 700; font-size: 15px; }
+nav.links a { text-decoration: none; color: var(--muted); }
+nav.links a:hover { color: var(--ink); }
+.lang { display: inline-flex; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); padding: 3px; }
+.lang button {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.lang button[aria-pressed="true"] { background: var(--alert); color: #ffffff; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 40px;
+  align-items: center;
+  padding-block: 40px 56px;
+}
+.eyebrow { margin: 0 0 10px; font-weight: 800; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--alert); }
+h1 {
+  margin: 0;
+  font-size: clamp(54px, 9vw, 92px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.tagline { margin: 14px 0 0; font-size: clamp(22px, 3vw, 28px); font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.hero p.lead { margin: 16px 0 0; color: var(--muted); max-width: 52ch; text-wrap: pretty; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 22px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.primary { background: var(--alert); color: #ffffff; box-shadow: 0 8px 18px rgba(238, 93, 98, 0.32); }
+.btn.soft { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.btn svg { width: 18px; height: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.chips span { font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--surface); color: var(--muted); box-shadow: var(--shadow); }
+
+.phone {
+  justify-self: center;
+  width: min(300px, 100%);
+  aspect-ratio: 300 / 600;
+  border-radius: 46px;
+  background: #2a2326;
+  padding: 10px;
+  box-shadow: 0 30px 60px rgba(58, 47, 58, 0.18);
+}
+.phone-screen {
+  height: 100%;
+  border-radius: 37px;
+  background: var(--bg);
+  overflow: hidden;
+  padding: 44px 16px 16px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  position: relative;
+}
+.phone-screen::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 86px; height: 24px; border-radius: 14px; background: #000000; }
+.screen-title { font-weight: 900; font-size: 26px; margin: 0 0 2px; }
+.status-card { border-radius: 22px; padding: 14px; background: var(--alert-soft); display: grid; grid-template-columns: 1fr 58px; gap: 4px 8px; }
+.status-card .kicker { grid-column: 1; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--alert); }
+.status-card .title { grid-column: 1; font-weight: 800; font-size: 18px; line-height: 1.2; }
+.status-card .text { grid-column: 1 / -1; font-size: 13px; line-height: 1.4; }
+.status-card svg { grid-column: 2; grid-row: 1 / span 2; width: 58px; height: 58px; }
+.mini-card { border-radius: 22px; padding: 12px 14px; background: var(--surface); box-shadow: var(--shadow); }
+.mini-card .label { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; }
+.mini-card .label b { font-size: 26px; color: var(--alert); font-weight: 800; }
+.track { position: relative; height: 10px; border-radius: 99px; margin-top: 10px; background: linear-gradient(90deg, var(--over-soft), var(--ok-soft) 45%, var(--alert-soft) 66%, var(--alert)); }
+.track i { position: absolute; top: -5px; left: 69%; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #ffffff; border: 3px solid var(--alert); }
+.mini-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mini-pair .mini-card b { display: block; font-size: 20px; font-weight: 800; }
+.mini-pair .mini-card b.red { color: var(--alert); }
+
+section { padding-block: 44px; }
+h2 { margin: 0 0 14px; font-size: clamp(28px, 4vw, 38px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+.section-lead { margin: 0; color: var(--muted); max-width: 64ch; text-wrap: pretty; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.panel { background: var(--surface); border-radius: 28px; padding: 22px; box-shadow: var(--shadow); }
+.chart { width: 100%; height: auto; display: block; }
+.chart text { font-family: var(--font); font-size: 13px; font-weight: 700; }
+.caption { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.card { background: var(--surface); border-radius: 28px; padding: 22px; box-shadow: var(--shadow); display: grid; gap: 8px; align-content: start; }
+.card .icon { width: 46px; height: 46px; border-radius: 16px; display: grid; place-items: center; background: var(--alert-soft); color: var(--alert); }
+.card .icon svg { width: 24px; height: 24px; }
+.card h3 { margin: 4px 0 0; font-size: 20px; font-weight: 800; }
+.card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+.states { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.state { border-radius: 22px; padding: 14px; display: grid; justify-items: center; gap: 6px; text-align: center; font-weight: 800; font-size: 14px; }
+.state svg { width: 64px; height: 64px; }
+.state[data-state="ok"] { background: var(--ok-soft); color: var(--ok); }
+.state[data-state="illusion"] { background: var(--alert-soft); color: var(--alert); }
+.state[data-state="aware"] { background: var(--aware-soft); color: var(--aware); }
+.state[data-state="over"] { background: var(--over-soft); color: var(--over); }
+
+.formulas { display: grid; gap: 12px; margin-top: 20px; }
+.formula { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 6px 24px; align-items: baseline; background: var(--surface); border-radius: 22px; padding: 16px 20px; box-shadow: var(--shadow); }
+.formula code { font-family: var(--mono); font-size: 15.5px; font-weight: 600; color: var(--ink); }
+.formula span { color: var(--muted); font-size: 15.5px; }
+
+.install-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 22px; align-items: start; }
+pre {
+  margin: 0;
+  position: relative;
+  background: #3a2f3a;
+  color: #fde7ea;
+  border-radius: 20px;
+  padding: 18px 20px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+.copy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font: inherit;
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  cursor: pointer;
+}
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.steps li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+.steps li::before { content: ""; width: 12px; height: 12px; margin: 7px 0 0 8px; border-radius: 50%; background: var(--alert); }
+.badge-soon { display: inline-block; font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--aware-soft); color: var(--aware); }
+.note { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+
+.privacy { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; align-items: center; }
+.privacy svg { width: 120px; height: 120px; }
+
+footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: grid; gap: 14px; }
+footer ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+footer .fine { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+@media (max-width: 860px) {
+  .hero, .split, .install-grid { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .formula { grid-template-columns: minmax(0, 1fr); }
+  nav.links a { display: none; }
+}
+@media (max-width: 420px) {
+  .privacy { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top"><img src="icon.png" alt="">Somno</a>
+    <nav class="links" aria-label="Main">
+      <a href="#how" data-i18n="navHow">How it works</a>
+      <a href="#science" data-i18n="navScience">Science</a>
+      <a href="#install" data-i18n="navInstall">Install</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="cs" aria-pressed="false">CZ</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow">Open source app for iPhone and Apple Watch</p>
+        <h1>Somno</h1>
+        <p class="tagline" data-i18n="tagline">Feeling fine? Your reaction time might disagree.</p>
+        <p class="lead" data-i18n="lead">After a few nights of short sleep you stop feeling sleepier, but your attention keeps getting worse. Somno compares how you feel with how you actually perform and tells you when the feeling starts to lie.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="btnInstall">Install</span></a>
+          <a class="btn soft" href="demo.html"><span data-i18n="btnDemo">Try the demo</span></a>
+          <a class="btn soft" data-repo-link href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span data-i18n="btnSource">Source code</span></a>
+        </div>
+        <div class="chips">
+          <span data-i18n="chipFree">Free and open source</span>
+          <span data-i18n="chipAccount">No account</span>
+          <span data-i18n="chipDevice">Data stays on your device</span>
+          <span data-i18n="chipLang">English and Czech</span>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <p class="screen-title" data-i18n="today">Today</p>
+          <div class="status-card">
+            <span class="kicker" data-i18n="warning">Warning</span>
+            <span class="title" data-i18n="stateIllusion">Illusion of adaptation</span>
+            <svg viewBox="0 0 64 64"><path d="M32 55C20 46 7 37 7 23C7 15 13 9 20 9C25 9 29 12 32 16C35 12 39 9 44 9C51 9 57 15 57 23C57 37 44 46 32 55Z" fill="#ffffff" stroke="#ee5d62" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 31h9l2-3 3 5 3-4 3 2h14" fill="none" stroke="#ee5d62" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="53" cy="11" r="7" fill="#ee5d62"/><path d="M53 7.5v4.2M53 14.6v.2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span class="text" data-i18n="msgIllusion">You feel fine, but your performance is below your normal.</span>
+          </div>
+          <div class="mini-card">
+            <div class="label"><span data-i18n="index">Illusion index I(t)</span><b>+1,2</b></div>
+            <div class="track"><i></i></div>
+          </div>
+          <div class="mini-pair">
+            <div class="mini-card"><div class="label" data-i18n="perf">Performance V(t)</div><b class="red">+1,7 σ</b></div>
+            <div class="mini-card"><div class="label" data-i18n="feel">Feeling P(t)</div><b>+0,5 σ</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="science">
+      <div class="split">
+        <div>
+          <h2 data-i18n="problemTitle">The illusion of adaptation</h2>
+          <p class="section-lead" data-i18n="problemText">In a 14 day study, people sleeping 4 or 6 hours a night rated their sleepiness only slightly higher after the first days, while their attention lapses kept rising almost linearly. They did not notice how impaired they were. The gap is largest at night, exactly when night shifts happen.</p>
+        </div>
+        <div class="panel">
+          <svg class="chart" viewBox="0 0 560 280" role="img" aria-label="Schematic chart: sleepiness levels off while attention lapses keep rising">
+            <line x1="50" y1="230" x2="540" y2="230" stroke="#f0e4e8" stroke-width="2"/>
+            <line x1="50" y1="30" x2="50" y2="230" stroke="#f0e4e8" stroke-width="2"/>
+            <path d="M50 214 C 130 160, 190 140, 280 136 S 470 132, 540 131" fill="none" stroke="#f29ab0" stroke-width="5" stroke-linecap="round"/>
+            <path d="M50 218 L540 46" fill="none" stroke="#ee5d62" stroke-width="5" stroke-linecap="round"/>
+            <path d="M540 131 V 48" stroke="#3a2f3a" stroke-width="2" stroke-dasharray="5 5"/>
+            <text x="532" y="40" text-anchor="end" fill="#ee5d62" data-i18n="chartLapses">attention lapses</text>
+            <text x="532" y="158" text-anchor="end" fill="#e07a95" data-i18n="chartFeel">how sleepy you feel</text>
+            <text x="456" y="96" text-anchor="end" fill="#3a2f3a" data-i18n="chartGap">the gap Somno watches</text>
+            <text x="50" y="256" fill="#8f7f8b" data-i18n="chartDay1">day 1</text>
+            <text x="540" y="256" text-anchor="end" fill="#8f7f8b" data-i18n="chartDay14">day 14</text>
+            <text x="40" y="34" text-anchor="end" fill="#8f7f8b" data-i18n="chartWorse">worse</text>
+          </svg>
+          <p class="caption" data-i18n="chartCaption">Schematic, based on Van Dongen et al. (2003).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2 data-i18n="howTitle">How Somno works</h2>
+      <p class="section-lead" data-i18n="howLead">Somno is a layer on top of data you already collect. It only asks you for a minute when it matters.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></div>
+          <h3 data-i18n="card1Title">Runs in the background</h3>
+          <p data-i18n="card1Text">Somno reads sleep, heart rate and HRV that your iPhone and Apple Watch already collect. Nothing new to wear.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></div>
+          <h3 data-i18n="card2Title">Checks in under a minute</h3>
+          <p data-i18n="card2Text">One tap for how sleepy you feel and a short reaction test. No fixed schedule: Somno asks when the risk grows and you have a moment, for example after an operation.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.6 19.8h18.8z"/><path d="M12 10v4.4M12 17v.2"/></svg></div>
+          <h3 data-i18n="card3Title">Warns when the gap grows</h3>
+          <p data-i18n="card3Text">If your performance drops below your own normal while you still feel fine, your watch taps you and suggests a nap, coffee or a second pair of eyes.</p>
+        </article>
+      </div>
+      <div class="states">
+        <div class="state" data-state="ok"><svg viewBox="0 0 64 64"><path d="M32 55C20 46 7 37 7 23C7 15 13 9 20 9C25 9 29 12 32 16C35 12 39 9 44 9C51 9 57 15 57 23C57 37 44 46 32 55Z" fill="#ffffff" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 31h8l3-7 4 14 4-18 3 11h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 4l1.7 4.6 4.6 1.7-4.6 1.7L53 16.6l-1.7-4.6-4.6-1.7 4.6-1.7z" fill="currentColor"/></svg><span data-i18n="stateOk">All good</span></div>
+        <div class="state" data-state="illusion"><svg viewBox="0 0 64 64"><path d="M32 55C20 46 7 37 7 23C7 15 13 9 20 9C25 9 29 12 32 16C35 12 39 9 44 9C51 9 57 15 57 23C57 37 44 46 32 55Z" fill="#ffffff" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 31h9l2-3 3 5 3-4 3 2h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="53" cy="11" r="7" fill="currentColor"/><path d="M53 7.5v4.2M53 14.6v.2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="stateIllusion">Illusion of adaptation</span></div>
+        <div class="state" data-state="aware"><svg viewBox="0 0 64 64"><path d="M32 55C20 46 7 37 7 23C7 15 13 9 20 9C25 9 29 12 32 16C35 12 39 9 44 9C51 9 57 15 57 23C57 37 44 46 32 55Z" fill="#ffffff" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 32h11l2-2 2 2h21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="47" y="16" fill="currentColor" font-family="Nunito, sans-serif" font-weight="900" font-size="12">z</text><text x="54" y="9" fill="currentColor" font-family="Nunito, sans-serif" font-weight="900" font-size="9">z</text></svg><span data-i18n="stateAware">Fatigue you notice</span></div>
+        <div class="state" data-state="over"><svg viewBox="0 0 64 64"><path d="M32 55C20 46 7 37 7 23C7 15 13 9 20 9C25 9 29 12 32 16C35 12 39 9 44 9C51 9 57 15 57 23C57 37 44 46 32 55Z" fill="#ffffff" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 31h8l3-7 4 14 4-18 3 11h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="53" cy="11" r="7" fill="currentColor"/><text x="53" y="14.6" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-weight="900" font-size="10">?</text></svg><span data-i18n="stateOver">Overestimated fatigue</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="funcTitle">The detection function</h2>
+      <p class="section-lead" data-i18n="funcLead">Everything is compared with your own normal, set from rested checks in the first weeks.</p>
+      <div class="formulas">
+        <div class="formula"><code>V(t) = S(t) + C(t) + f<sub>θ</sub>(x(t))</code><span data-i18n="funcV">estimated performance drop: sleep pressure, circadian rhythm and a personal correction learned from your checks</span></div>
+        <div class="formula"><code>P(t) = (KSS − μ) / σ</code><span data-i18n="funcP">how sleepy you feel compared with your own normal</span></div>
+        <div class="formula"><code>I(t) = V(t) − P(t)</code><span data-i18n="funcI">illusion index, Somno warns when I &gt; 1 and V &gt; 1 at the same time</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="panel privacy">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 52 13v16c0 13-9 23-20 28C21 52 12 42 12 29V13z" fill="#ffe7e8" stroke="#ee5d62" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 41c-6-4-11-7.5-11-12.5 0-3 2.3-5.5 5.2-5.5 2.4 0 4.3 1.4 5.8 3.3 1.5-1.9 3.4-3.3 5.8-3.3 2.9 0 5.2 2.5 5.2 5.5 0 5-5 8.5-11 12.5z" fill="#ee5d62"/></svg>
+        <div>
+          <h2 data-i18n="privacyTitle">Private by design</h2>
+          <p class="section-lead" data-i18n="privacyText">All data stays on your iPhone and Apple Watch. There is no account, no server and no tracking. The code is public, so anyone can check it. Somno is meant for you, not for your employer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2 data-i18n="installTitle">Install</h2>
+      <p class="section-lead" data-i18n="installLead">Somno is not in the App Store yet. You can build it yourself for free in about 10 minutes.</p>
+      <div class="install-grid">
+        <div class="panel">
+          <ul class="steps">
+            <li><span data-i18n="step1">You need a Mac with Xcode 15 or newer, an iPhone with iOS 17 and optionally an Apple Watch with watchOS 10. A free Apple ID is enough.</span></li>
+            <li><span data-i18n="step2">Run the commands on the right in Terminal.</span></li>
+            <li><span data-i18n="step3">In Xcode, pick your team under Signing &amp; Capabilities, connect your iPhone and press Run.</span></li>
+            <li><span data-i18n="step4">Allow access to Health data. On the simulator Somno uses sample data, so you can try it right away.</span></li>
+          </ul>
+          <div class="buttons">
+            <a class="btn primary" data-zip-link href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="btnZip">Download source (.zip)</span></a>
+            <span class="badge-soon" data-i18n="testflight">TestFlight: coming soon</span>
+          </div>
+        </div>
+        <pre id="commands"><button class="copy" type="button" id="copyButton" data-i18n="copy">Copy</button><code id="commandText">brew install xcodegen
+git clone REPO_URL.git
+cd somno
+xcodegen generate
+open Somno.xcodeproj</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p style="margin:0" data-i18n="disclaimer">Somno is a research prototype from a university course on translational neuroscience. It is not a medical device and does not replace medical advice.</p>
+    <div>
+      <strong data-i18n="refsTitle">Research behind Somno</strong>
+      <ul>
+        <li>Van Dongen, H. P. A. et al. (2003). The cumulative cost of additional wakefulness. <em>Sleep, 26</em>(2), 117–126.</li>
+        <li>Zhou, X. et al. (2012). Mismatch between subjective alertness and objective performance under sleep restriction is greatest during the biological night. <em>Journal of Sleep Research, 21</em>(1), 40–49.</li>
+        <li>Basner, M. et al. (2011). Validity and sensitivity of a brief psychomotor vigilance test (PVT-B). <em>Acta Astronautica, 69</em>, 949–959.</li>
+        <li>Borbély, A. A. et al. (2016). The two-process model of sleep regulation: A reappraisal. <em>Journal of Sleep Research, 25</em>(2), 131–143.</li>
+        <li>Daley, M. S. et al. (2024). Wearables to detect independent variables, objective task performance, and metacognitive states. <em>Machine Learning with Applications, 15</em>.</li>
+      </ul>
+    </div>
+    <div class="fine"><span data-i18n="license">MIT license</span><a data-repo-link href="#">GitHub</a></div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // change this to the public repository address
+  const REPO_URL = "https://github.com/USERNAME/somno";
+
+  const TEXTS = {
+    cs: {
+      navHow: "Jak to funguje",
+      navScience: "Věda",
+      navInstall: "Instalace",
+      eyebrow: "Open source aplikace pro iPhone a Apple Watch",
+      tagline: "Cítíš se v pohodě? Tvoje reakční doba může tvrdit něco jiného.",
+      lead: "Po pár nocích krátkého spánku se přestaneš cítit ospaleji, ale pozornost se dál zhoršuje. Somno porovnává, jak se cítíš, s tím, jak opravdu podáváš výkon, a ozve se, když tě pocit začne klamat.",
+      btnInstall: "Instalovat",
+      btnDemo: "Vyzkoušet demo",
+      btnSource: "Zdrojový kód",
+      chipFree: "Zdarma a open source",
+      chipAccount: "Bez účtu",
+      chipDevice: "Data zůstávají v zařízení",
+      chipLang: "Česky i anglicky",
+      today: "Dnes",
+      warning: "Varování",
+      stateIllusion: "Iluze adaptace",
+      msgIllusion: "Cítíš se v pořádku, ale tvůj výkon je pod normálem.",
+      index: "Index iluze I(t)",
+      perf: "Výkon V(t)",
+      feel: "Pocit P(t)",
+      problemTitle: "Iluze adaptace",
+      problemText: "Ve 14denní studii lidé, kteří spali 4 nebo 6 hodin za noc, hodnotili svou ospalost po prvních dnech jen o málo výš, zatímco výpadky pozornosti dál téměř lineárně rostly. Sami si nevšimli, jak moc jsou na tom hůř. Rozdíl je největší v noci, tedy přesně v době nočních služeb.",
+      chartLapses: "výpadky pozornosti",
+      chartFeel: "jak ospale se cítíš",
+      chartGap: "rozdíl, který Somno hlídá",
+      chartDay1: "den 1",
+      chartDay14: "den 14",
+      chartWorse: "hůř",
+      chartCaption: "Schematicky, podle Van Dongen et al. (2003).",
+      howTitle: "Jak Somno funguje",
+      howLead: "Somno je nadstavba nad daty, která už sbíráš. O minutu tvého času si řekne, jen když na tom záleží.",
+      card1Title: "Běží v pozadí",
+      card1Text: "Somno čte spánek, tep a HRV, které už iPhone a Apple Watch sbírají. Nic nového nemusíš nosit.",
+      card2Title: "Kontrola do minuty",
+      card2Text: "Jeden klik, jak ospale se cítíš, a krátký test reakce. Bez pevného rozvrhu: Somno se zeptá, když roste riziko a ty máš chvilku, třeba po operaci.",
+      card3Title: "Varuje, když roste rozdíl",
+      card3Text: "Když výkon klesne pod tvůj vlastní normál a ty se pořád cítíš dobře, hodinky ťuknou a navrhnou šlofík, kávu nebo druhý pár očí.",
+      stateOk: "V pořádku",
+      stateAware: "Únava, o které víš",
+      stateOver: "Přeceňuješ únavu",
+      funcTitle: "Detekční funkce",
+      funcLead: "Všechno se porovnává s tvým vlastním normálem, který se nastaví z odpočatých kontrol v prvních týdnech.",
+      funcV: "odhad zhoršení výkonu: spánkový tlak, cirkadiánní rytmus a osobní korekce naučená z tvých kontrol",
+      funcP: "jak ospale se cítíš proti svému normálu",
+      funcI: "index iluze, Somno varuje, když je zároveň I > 1 a V > 1",
+      privacyTitle: "Soukromí",
+      privacyText: "Všechna data zůstávají v iPhonu a Apple Watch. Žádný účet, žádný server, žádné sledování. Kód je veřejný, takže si ho může kdokoli zkontrolovat. Somno je pro tebe, ne pro zaměstnavatele.",
+      installTitle: "Instalace",
+      installLead: "Somno zatím není v App Store. Můžeš si ho zdarma sestavit za zhruba 10 minut.",
+      step1: "Potřebuješ Mac s Xcode 15 nebo novějším, iPhone s iOS 17 a volitelně Apple Watch s watchOS 10. Stačí bezplatné Apple ID.",
+      step2: "Spusť v Terminálu příkazy vpravo.",
+      step3: "V Xcode vyber v Signing & Capabilities svůj tým, připoj iPhone a zmáčkni Run.",
+      step4: "Povol přístup k datům ze Zdraví. V simulátoru Somno použije ukázková data, takže ho vyzkoušíš hned.",
+      btnZip: "Stáhnout zdrojový kód (.zip)",
+      testflight: "TestFlight: brzy",
+      copy: "Kopírovat",
+      copied: "Zkopírováno",
+      disclaimer: "Somno je výzkumný prototyp z univerzitního předmětu translační neurovědy. Nejde o zdravotnický prostředek a nenahrazuje lékařskou radu.",
+      refsTitle: "Výzkum, na kterém Somno stojí",
+      license: "Licence MIT",
+    },
+  };
+
+  const englishTexts = {};
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    englishTexts[element.dataset.i18n] = element.textContent;
+  });
+  englishTexts.copied = "Copied";
+
+  function textFor(key, language) {
+    if (language === "cs" && TEXTS.cs[key]) return TEXTS.cs[key];
+    return englishTexts[key];
+  }
+
+  function applyLanguage(language) {
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      element.textContent = textFor(element.dataset.i18n, language);
+    });
+    document.querySelectorAll("[data-lang]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+    });
+    try { localStorage.setItem("somno-language", language); } catch (error) {}
+  }
+
+  function startingLanguage() {
+    try {
+      const saved = localStorage.getItem("somno-language");
+      if (saved === "cs" || saved === "en") return saved;
+    } catch (error) {}
+    return (navigator.language || "en").toLowerCase().startsWith("cs") ? "cs" : "en";
+  }
+
+  document.querySelectorAll("[data-repo-link]").forEach((link) => { link.href = REPO_URL; link.target = "_blank"; link.rel = "noopener"; });
+  document.querySelectorAll("[data-zip-link]").forEach((link) => { link.href = REPO_URL + "/archive/refs/heads/main.zip"; });
+  const commandText = document.getElementById("commandText");
+  commandText.textContent = commandText.textContent.replace("REPO_URL", REPO_URL);
+
+  document.querySelectorAll("[data-lang]").forEach((button) => {
+    button.addEventListener("click", () => applyLanguage(button.dataset.lang));
+  });
+
+  const copyButton = document.getElementById("copyButton");
+  copyButton.addEventListener("click", () => {
+    const language = document.documentElement.lang;
+    const showCopied = () => {
+      copyButton.textContent = textFor("copied", language);
+      setTimeout(() => { copyButton.textContent = textFor("copy", language); }, 1600);
+    };
+    const selectText = () => {
+      const range = document.createRange();
+      range.selectNodeContents(commandText);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(commandText.textContent).then(showCopied, selectText);
+    } else {
+      selectText();
+    }
+  });
+
+  applyLanguage(startingLanguage());
+})();
+</script>
+</body>
+</html>

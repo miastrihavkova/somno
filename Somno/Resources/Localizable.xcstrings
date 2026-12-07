@@ -1,0 +1,1129 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ ago, sleepiness %lld/9" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "před %@, ospalost %lld/9"
+          }
+        }
+      }
+    },
+    "%@ σ" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ σ"
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      }
+    },
+    "%lld (min. %lld)" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld (min. %lld)"
+          }
+        }
+      }
+    },
+    "1 alert, 9 fighting sleep" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 bdělost, 9 boj se spánkem"
+          }
+        }
+      }
+    },
+    "alert" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bdělost"
+          }
+        }
+      }
+    },
+    "All good" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V pořádku"
+          }
+        }
+      }
+    },
+    "Attention test area" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plocha testu pozornosti"
+          }
+        }
+      }
+    },
+    "Awake" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vzhůru"
+          }
+        }
+      }
+    },
+    "below your normal" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pod tvým normálem"
+          }
+        }
+      }
+    },
+    "Biological night" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biologická noc"
+          }
+        }
+      }
+    },
+    "Calibration check (I am rested)" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalibrační kontrola po odpočinku"
+          }
+        }
+      }
+    },
+    "Calibration checks" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalibrační kontroly"
+          }
+        }
+      }
+    },
+    "Carry on, I will let you know" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokračuj, ozvu se, až to bude potřeba"
+          }
+        }
+      }
+    },
+    "Check" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrola"
+          }
+        }
+      }
+    },
+    "Check recommended" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrola doporučena"
+          }
+        }
+      }
+    },
+    "Consider a break or a second pair of eyes" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvaž pauzu nebo druhý pár očí"
+          }
+        }
+      }
+    },
+    "Data" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data"
+          }
+        }
+      }
+    },
+    "Day" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den"
+          }
+        }
+      }
+    },
+    "Delete all checks" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smazat všechny kontroly"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotovo"
+          }
+        }
+      }
+    },
+    "Early taps" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Předčasná ťuknutí"
+          }
+        }
+      }
+    },
+    "extremely alert" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "extrémní bdělost"
+          }
+        }
+      }
+    },
+    "Fatigue you notice" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Únava, o které víš"
+          }
+        }
+      }
+    },
+    "Feeling P(t)" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pocit P(t)"
+          }
+        }
+      }
+    },
+    "feeling worse" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pocit horší"
+          }
+        }
+      }
+    },
+    "From Apple Health" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Z Apple Health"
+          }
+        }
+      }
+    },
+    "Got a minute? Check" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máš minutu? Kontrola"
+          }
+        }
+      }
+    },
+    "Heads up" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozor"
+          }
+        }
+      }
+    },
+    "Heart rate" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tep"
+          }
+        }
+      }
+    },
+    "Hours" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hodiny"
+          }
+        }
+      }
+    },
+    "How sleepy do you feel right now?" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak ospale se teď cítíš?"
+          }
+        }
+      }
+    },
+    "HRV" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HRV"
+          }
+        }
+      }
+    },
+    "I compare the result with your own normal, not with other people." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledek porovnám s tvým vlastním normálem, ne s ostatními."
+          }
+        }
+      }
+    },
+    "illusion index" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "index iluze"
+          }
+        }
+      }
+    },
+    "Illusion index" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Index iluze"
+          }
+        }
+      }
+    },
+    "Illusion index I(t)" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Index iluze I(t)"
+          }
+        }
+      }
+    },
+    "Illusion index I(t) above" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Index iluze I(t) nad"
+          }
+        }
+      }
+    },
+    "Illusion of adaptation" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iluze adaptace"
+          }
+        }
+      }
+    },
+    "Lapses over 355 ms" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výpadky nad 355 ms"
+          }
+        }
+      }
+    },
+    "lapses: %lld · normal %lld ms" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "výpadky: %lld · normál %lld ms"
+          }
+        }
+      }
+    },
+    "last 12 hours" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "posledních 12 hodin"
+          }
+        }
+      }
+    },
+    "Last check" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poslední kontrola"
+          }
+        }
+      }
+    },
+    "Last sleep" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poslední spánek"
+          }
+        }
+      }
+    },
+    "latest value" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "poslední hodnota"
+          }
+        }
+      }
+    },
+    "low point around 4:30" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minimum kolem 4:30"
+          }
+        }
+      }
+    },
+    "missing sleep" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chybějící spánek"
+          }
+        }
+      }
+    },
+    "Need" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potřeba"
+          }
+        }
+      }
+    },
+    "need %@ h" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "potřeba %@ h"
+          }
+        }
+      }
+    },
+    "neither alert nor sleepy" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ani bdělost, ani ospalost"
+          }
+        }
+      }
+    },
+    "Next check in 2 hours" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Další kontrola za 2 h"
+          }
+        }
+      }
+    },
+    "no" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ne"
+          }
+        }
+      }
+    },
+    "No check yet" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatím žádná kontrola"
+          }
+        }
+      }
+    },
+    "no data" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bez dat"
+          }
+        }
+      }
+    },
+    "Normal" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normál"
+          }
+        }
+      }
+    },
+    "Not a medical device. A research prototype from a university course on translational neuroscience." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nejde o zdravotnický prostředek. Výzkumný prototyp z univerzitního předmětu translační neurovědy."
+          }
+        }
+      }
+    },
+    "One tap to rate how sleepy you feel, then 30 seconds of tapping the circle as soon as it appears." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedním klikem ohodnotíš, jak ospale se cítíš, a pak 30 sekund ťukáš na kruh, hned jak se objeví."
+          }
+        }
+      }
+    },
+    "Overestimated fatigue" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přeceňuješ únavu"
+          }
+        }
+      }
+    },
+    "Performance and feeling" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výkon a pocit"
+          }
+        }
+      }
+    },
+    "Performance V(t)" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výkon V(t)"
+          }
+        }
+      }
+    },
+    "Performance V(t) above" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výkon V(t) nad"
+          }
+        }
+      }
+    },
+    "performance worse" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "výkon horší"
+          }
+        }
+      }
+    },
+    "Personal correction θ" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osobní korekce θ"
+          }
+        }
+      }
+    },
+    "Plan a 20 min nap" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naplánuj 20 min šlofík"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soukromí"
+          }
+        }
+      }
+    },
+    "rather alert" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "spíš bdělost"
+          }
+        }
+      }
+    },
+    "Reaction" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reakce"
+          }
+        }
+      }
+    },
+    "Reaction time" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reakční doba"
+          }
+        }
+      }
+    },
+    "Reaction time (median)" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reakční doba (medián)"
+          }
+        }
+      }
+    },
+    "sample" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ukázka"
+          }
+        }
+      }
+    },
+    "Sample data" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukázková data"
+          }
+        }
+      }
+    },
+    "Series" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Řada"
+          }
+        }
+      }
+    },
+    "since waking up" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "od probuzení"
+          }
+        }
+      }
+    },
+    "Sleep debt (14 days)" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spánkový dluh (14 dní)"
+          }
+        }
+      }
+    },
+    "Sleep over 14 days" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spánek za 14 dní"
+          }
+        }
+      }
+    },
+    "sleepier than usual" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ospalejší než obvykle"
+          }
+        }
+      }
+    },
+    "Sleepiness" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ospalost"
+          }
+        }
+      }
+    },
+    "Sleepiness (KSS)" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ospalost (KSS)"
+          }
+        }
+      }
+    },
+    "Sleepiness now?" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ospalost teď?"
+          }
+        }
+      }
+    },
+    "sleepy, no effort to stay awake" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ospalost, bdělost bez námahy"
+          }
+        }
+      }
+    },
+    "sleepy, some effort to stay awake" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ospalost, bdělost s námahou"
+          }
+        }
+      }
+    },
+    "some signs of sleepiness" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "první známky ospalosti"
+          }
+        }
+      }
+    },
+    "Somno" : {
+
+    },
+    "Source" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdroj"
+          }
+        }
+      }
+    },
+    "Start check" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Začít kontrolu"
+          }
+        }
+      }
+    },
+    "Status" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stav"
+          }
+        }
+      }
+    },
+    "step 1 of 2" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "krok 1 ze 2"
+          }
+        }
+      }
+    },
+    "step 2 of 2" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "krok 2 ze 2"
+          }
+        }
+      }
+    },
+    "Tap here to start. Then tap the circle as soon as it appears." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťukni sem a test začne. Pak ťukej na kruh, hned jak se objeví."
+          }
+        }
+      }
+    },
+    "Tap to start. Then tap the circle." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťukni a začni. Pak ťukej na kruh."
+          }
+        }
+      }
+    },
+    "The dashed line is your need of %@ h. Missing %@ h." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čárkovaná čára je tvoje potřeba %@ h. Chybí %@ h."
+          }
+        }
+      }
+    },
+    "threshold" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "práh"
+          }
+        }
+      }
+    },
+    "Threshold" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Práh"
+          }
+        }
+      }
+    },
+    "Time" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čas"
+          }
+        }
+      }
+    },
+    "Today" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dnes"
+          }
+        }
+      }
+    },
+    "Too early, wait for the circle" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moc brzy, počkej na kruh"
+          }
+        }
+      }
+    },
+    "Trends" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vývoj"
+          }
+        }
+      }
+    },
+    "under 1 minute" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do 1 minuty"
+          }
+        }
+      }
+    },
+    "Use sample data" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Použít ukázková data"
+          }
+        }
+      }
+    },
+    "Value" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hodnota"
+          }
+        }
+      }
+    },
+    "very alert" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "velmi vysoká bdělost"
+          }
+        }
+      }
+    },
+    "very sleepy, fighting sleep" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "silná ospalost, boj se spánkem"
+          }
+        }
+      }
+    },
+    "Warning" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varování"
+          }
+        }
+      }
+    },
+    "Warning thresholds" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prahy varování"
+          }
+        }
+      }
+    },
+    "within your normal" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "v normálu"
+          }
+        }
+      }
+    },
+    "yes" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ano"
+          }
+        }
+      }
+    },
+    "You feel fine, but your performance is below your normal." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cítíš se v pořádku, ale tvůj výkon je pod normálem."
+          }
+        }
+      }
+    },
+    "You feel fine, but your performance is below your normal. Got a minute for a check?" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cítíš se v pořádku, ale výkon je pod tvým normálem. Máš minutu na kontrolu?"
+          }
+        }
+      }
+    },
+    "You feel tired and your performance confirms it." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cítíš únavu a výkon ji potvrzuje."
+          }
+        }
+      }
+    },
+    "You feel tired, but your performance is holding up." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cítíš se unaveně, ale výkon zatím drží."
+          }
+        }
+      }
+    },
+    "Your data stays on your phone. Your employer sees nothing, not even summaries." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data zůstávají v tvém telefonu. Zaměstnavatel nevidí nic, ani souhrny."
+          }
+        }
+      }
+    },
+    "Your feeling and your performance are both within your normal." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pocit i výkon jsou ve tvém normálu."
+          }
+        }
+      }
+    },
+    "Your normal" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvůj normál"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

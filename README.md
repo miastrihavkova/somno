@@ -2,9 +2,11 @@
 
 # Somno
 
+<p align="center"><img src="docs/somno.gif" width="260" alt="Somno demo"></p>
+
 Somno is an open source app for iPhone and Apple Watch that watches for the illusion of adaptation. After a few nights of short sleep you stop feeling sleepier, but your attention keeps getting worse. Somno compares how you feel with how you actually perform and warns you when the feeling starts to lie.
 
-[Website](https://USERNAME.github.io/somno) · [Demo](https://USERNAME.github.io/somno/demo.html) · [Česky](README.cs.md)
+[Website](https://miastrihavkova.github.io/somno) · [Demo](https://miastrihavkova.github.io/somno/demo.html) · [Česky](README.cs.md)
 
 > Somno is a research prototype from a university course on translational neuroscience. It is not a medical device and does not replace medical advice.
 
@@ -39,7 +41,7 @@ Steps:
 
 ```bash
 brew install xcodegen
-git clone https://github.com/USERNAME/somno.git
+git clone https://github.com/miastrihavkova/somno.git
 cd somno
 xcodegen generate
 open Somno.xcodeproj

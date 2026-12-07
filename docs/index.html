@@ -89,6 +89,7 @@ nav.links a:hover { color: var(--ink); }
 }
 .lang button[aria-pressed="true"] { background: var(--alert); color: #ffffff; }
 
+.hero-gif { width: 100%; max-width: 300px; height: auto; justify-self: center; border-radius: 28px; }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -281,25 +282,7 @@ footer .fine { display: flex; flex-wrap: wrap; gap: 8px 22px; }
           <span data-i18n="chipLang">English and Czech</span>
         </div>
       </div>
-      <div class="phone" aria-hidden="true">
-        <div class="phone-screen">
-          <p class="screen-title" data-i18n="today">Today</p>
-          <div class="status-card">
-            <span class="kicker" data-i18n="warning">Warning</span>
-            <span class="title" data-i18n="stateIllusion">Illusion of adaptation</span>
-            <svg viewBox="0 0 64 64"><path d="M32 55C20 46 7 37 7 23C7 15 13 9 20 9C25 9 29 12 32 16C35 12 39 9 44 9C51 9 57 15 57 23C57 37 44 46 32 55Z" fill="#ffffff" stroke="#ee5d62" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 31h9l2-3 3 5 3-4 3 2h14" fill="none" stroke="#ee5d62" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="53" cy="11" r="7" fill="#ee5d62"/><path d="M53 7.5v4.2M53 14.6v.2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>
-            <span class="text" data-i18n="msgIllusion">You feel fine, but your performance is below your normal.</span>
-          </div>
-          <div class="mini-card">
-            <div class="label"><span data-i18n="index">Illusion index I(t)</span><b>+1,2</b></div>
-            <div class="track"><i></i></div>
-          </div>
-          <div class="mini-pair">
-            <div class="mini-card"><div class="label" data-i18n="perf">Performance V(t)</div><b class="red">+1,7 σ</b></div>
-            <div class="mini-card"><div class="label" data-i18n="feel">Feeling P(t)</div><b>+0,5 σ</b></div>
-          </div>
-        </div>
-      </div>
+      <img class="hero-gif" src="somno.gif" alt="Somno app on iPhone" width="358" height="758">
     </div>
 
     <section id="science">
@@ -419,7 +402,7 @@ open Somno.xcodeproj</code></pre>
 <script>
 (function () {
   // change this to the public repository address
-  const REPO_URL = "https://github.com/USERNAME/somno";
+  const REPO_URL = "https://github.com/miastrihavkova/somno";
 
   const TEXTS = {
     cs: {

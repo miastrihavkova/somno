@@ -2,9 +2,11 @@
 
 # Somno
 
+<p align="center"><img src="docs/somno.gif" width="260" alt="Somno demo"></p>
+
 Somno je open source aplikace pro iPhone a Apple Watch, která hlídá iluzi adaptace. Po pár nocích krátkého spánku se přestaneš cítit ospaleji, ale pozornost se dál zhoršuje. Somno porovnává, jak se cítíš, s tím, jak opravdu podáváš výkon, a ozve se, když tě pocit začne klamat.
 
-[Web](https://USERNAME.github.io/somno) · [Demo](https://USERNAME.github.io/somno/demo.html) · [English](README.md)
+[Web](https://miastrihavkova.github.io/somno) · [Demo](https://miastrihavkova.github.io/somno/demo.html) · [English](README.md)
 
 > Somno je výzkumný prototyp z univerzitního předmětu translační neurovědy. Nejde o zdravotnický prostředek a nenahrazuje lékařskou radu.
 
@@ -39,7 +41,7 @@ Postup:
 
 ```bash
 brew install xcodegen
-git clone https://github.com/USERNAME/somno.git
+git clone https://github.com/miastrihavkova/somno.git
 cd somno
 xcodegen generate
 open Somno.xcodeproj

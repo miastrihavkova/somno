@@ -1,5 +1,3 @@
-<p align="center"><img src="docs/icon.png" width="120" alt="Ikona Somno"></p>
-
 # Somno
 
 <p align="center"><img src="docs/somno.gif" width="260" alt="Somno demo"></p>
